@@ -277,6 +277,9 @@ const ficha={
 'Sinara Almeida da Costa':{f:'sinara',l:['Doutora em Educação, UFC','Professora do curso de Pedagogia, UFOPA','Líder do grupo'],c:L+'4985156340614183'},
 'Leide Daiana Marques da Silva':{f:'leide',l:['Doutoranda em Educação, UFOPA','Professora da Educação Infantil'],c:L+'2101418554045330'},
 'Ilana Silva da Silva':{f:'ilana',l:['Mestra em Educação, UFOPA','Professora da Educação Infantil'],c:'http://lattes.cnpq.br/5593846377354717'},
+'Ena Carina dos Santos Oliveira':{f:'ena',l:['Mestra em Educação, UFOPA','Professora da Educação Infantil'],c:L+'4124666698785338'},
+'Ivanilza Fernandes do Nascimento':{f:'ivanilza',l:['Mestranda em Educação, UFOPA','Coordenação da Educação Infantil'],c:L+'8536379290360696'},
+'Marlene Yuki Suzuki Freitas':{f:'marlene',l:['Mestranda em Educação, UFOPA'],c:L+'1329529461737182'},
 'Géssica de Aguiar Lima':{l:['Doutora formada no grupo, 2024']},
 'Jeyse Sunaya Almeida de Vasconcelos':{l:['Doutora formada no grupo, 2025']},
 'Rosimeire Costa de Andrade Cruz':{l:['Líder do grupo']}};
@@ -288,9 +291,10 @@ if(d.c){const a=el('a','Currículo Lattes');a.href=d.c;a.target='_blank';a.rel='
 [['Doutoras',['Sinara Almeida da Costa','Géssica de Aguiar Lima','Jeyse Sunaya Almeida de Vasconcelos'],3],
 ['Doutoranda',['Leide Daiana Marques da Silva'],1],
 ['Mestras',gente['Mestras no grupo'],4],
+['Mestrandas',['Ivanilza Fernandes do Nascimento','Marlene Yuki Suzuki Freitas'],4],
 ['Pesquisadoras',['Rosimeire Costa de Andrade Cruz','Silvia Helena Vieira Cruz','Jorgiana Ricardo Pereira'],4]].forEach(([nome,quem,col])=>{
 const g=el('div');g.className='grau c'+col;const u=el('ul');u.append(...az(quem).map(cartao));g.append(el('h3',nome),u);$('#time').append(g)});
-['Mestrandas e mestrandos','Graduação','Já passaram pela roda'].forEach((k,i)=>{const g=el('div');g.className='rol'+(i==2?' todos':'');const u=el('ul');u.append(...az(gente[k]).map(n=>el('li',n)));g.append(el('h3',k),u);$('#listas').append(g)})})();
+['Mestrandas e mestrandos','Graduação','Já passaram pela roda'].forEach((k,i)=>{const g=el('div');g.className='rol'+(i==2?' todos':'');const u=el('ul');u.append(...az(gente[k].filter(n=>!ficha[n])).map(n=>el('li',n)));g.append(el('h3',i?k:'Também no mestrado'),u);$('#listas').append(g)})})();
 
 const ano=r=>+r.match(/(\d{4})\D*$/)[1];
 const semAno=([t,r])=>({t,r:r.replace(/, \d{4}$/,''),a:ano(r)});
