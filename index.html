@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEPEI · Educação Infantil na Amazônia</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:#1c234c;font:17px/1.55 Barlow,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.1}
+a{color:#043eb8;text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #ff9702;outline-offset:4px}
+[hidden]{display:none!important}
+[data-tela]{scroll-margin-top:200px}
+main{flex:1}
+.w{width:min(860px,100% - 40px);margin-inline:auto}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;width:min(1040px,100% - 48px);margin-inline:auto;padding:28px 0}
+header>a img{width:170px;display:block}
+nav{display:flex;flex-wrap:wrap;gap:8px 34px}
+nav a{color:#1c234c;text-decoration:none;font-size:1.02rem;padding:8px 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:#c9cde0}
+nav a[aria-current]{border-color:var(--c)}
+#inicio{width:min(1040px,100% - 48px);margin-inline:auto;padding:5vh 0 80px}
+.rio{display:flex;justify-content:space-around;align-items:flex-end;height:clamp(100px,18vw,200px)}
+.rio img{height:88%;width:auto;max-width:20%;object-fit:contain}
+.rio img:nth-child(2){height:96%}.rio img:nth-child(3){height:100%}
+.onda{display:block;width:100%;height:36px;margin-top:-4px}
+h1{font-weight:300;font-size:clamp(2rem,4.6vw,3.3rem);letter-spacing:-.01em;text-align:center;max-width:26ch;margin:52px auto 14px;line-height:1.15}
+.quem{text-align:center;color:#62678a}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:104px}
+.duas h2{font:300 1.6rem Figtree,sans-serif;margin-bottom:20px}
+.duas ul{list-style:none}
+.duas li{margin-bottom:22px}
+.duas li span{display:block;color:#62678a;font-size:.93rem}
+.duas li a{color:inherit;text-decoration-color:#9fb0e6}
+@media(max-width:700px){header{justify-content:center}header>a img{width:130px}nav{gap:4px 22px}.duas{grid-template-columns:1fr;gap:32px;margin-top:64px}}
+</style>
+<header><a href="#inicio" aria-label="Início"><img src="marca.png" alt="GEPEI"></a><nav aria-label="Áreas"><a href="#pesquisa" style="--c:#1d7f38">Pesquisa</a><a href="#pessoas" style="--c:#d4212b">Pessoas</a><a href="#livros" style="--c:#1d7f38">Livros</a><a href="#acervo" style="--c:#043eb8">Acervo</a><a href="#acoes" style="--c:#c94a10">Ações</a><a href="#contato" style="--c:#043eb8">Contato</a></nav></header>
+<main>
+<section id="inicio">
+<div class="heroi">
+<div><h1>Educação Infantil pensada desde a Amazônia</h1><p class="quem">Grupo de Estudos e Pesquisas em Educação Infantil, UFOPA</p></div>
+<img class="nada" src="marca-b.png" alt="Logo do GEPEI: peixe-boi levando quatro crianças">
+</div>
+</section>
+
+<style>
+.tela{padding:36px 0 64px}
+.tela h2{font-size:clamp(2.6rem,7vw,4rem);margin-bottom:34px}
+.linhas{list-style:none}
+.linhas li{font:500 clamp(1.4rem,3.4vw,2rem)/1.2 "Barlow Semi Condensed",sans-serif;padding:20px 0 20px 24px;border-left:6px solid var(--c);margin-bottom:14px;border-radius:4px}
+.sub{font-size:1.6rem;margin:52px 0 14px}
+.par{padding:14px 0;border-top:1px solid #e3e5ee}
+.par h4{font-size:1.15rem}
+</style>
+<section id="pesquisa" class="tela">
+<h2 style="color:#1d7f38">Pesquisa</h2>
+<ul class="seixos"><li style="--c:#1d7f38"><img src="v-b.png" alt=""><span>Brincadeira e desenvolvimento infantil</span></li><li style="--c:#d4212b"><img src="r-b.png" alt=""><span>Currículo e cultura na Educação Infantil</span></li><li style="--c:#1c234c"><img src="m-b.png" alt=""><span>Educação Infantil para as relações étnico-raciais</span></li><li style="--c:#c4470c"><img src="l-b.png" alt=""><span>Formação e prática docente</span></li></ul>
+<h3 class="sub">Em andamento</h3>
+<div class="par"><h4>Educação Infantil e currículo na teoria histórico-cultural</h4><p>Pesquisa, desde 2024</p></div>
+<div class="par"><h4>Leitura e Escrita na Educação Infantil</h4><p>Extensão, desde 2025</p></div>
+</section>
+
+<style>
+.nucleo{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.nucleo li{padding:14px 0;border-top:1px solid #e3e5ee}
+.nucleo b{display:block;font:700 1.4rem/1.15 "Barlow Semi Condensed",sans-serif}
+.abas{display:flex;flex-wrap:wrap;gap:4px 26px;border-bottom:1px solid #e3e5ee;margin:48px 0 20px}
+.abas button{background:none;border:0;border-bottom:4px solid transparent;padding:12px 0;cursor:pointer;font:700 1.3rem "Barlow Semi Condensed",sans-serif;color:#6a6f8c}
+.abas button[aria-pressed="true"]{color:#1c234c;border-color:currentColor}
+.nomes{list-style:none;columns:2 260px;column-gap:32px}
+.nomes li{padding:6px 0;break-inside:avoid}
+@media(max-width:600px){.nucleo{grid-template-columns:1fr}}
+</style>
+<section id="pessoas" class="tela">
+<h2 style="color:#d4212b">Pessoas</h2>
+<ul class="nucleo" id="nucleo"></ul>
+<div class="abas" id="fPessoas"></div>
+<ul class="nomes" id="gente"></ul>
+</section>
+
+<style>
+.busca{display:block;width:100%;min-height:56px;border:2px solid #1c234c;border-radius:30px;padding:0 24px;font-size:1.1rem}
+#acervo .abas{margin-top:22px}
+.abas small{font:400 .95rem Barlow,sans-serif;margin-left:6px}
+.ano{display:grid;grid-template-columns:100px 1fr;gap:20px;border-top:1px solid #e3e5ee;padding-top:18px}
+.ano h3{font-size:1.7rem;color:#043eb8}
+.ano ul{list-style:none}
+.obra{padding-bottom:22px}
+.obra h4{font-size:1.14rem;font-weight:600;line-height:1.35}
+.obra h4 a{color:inherit;text-decoration-color:#043eb8;text-decoration-thickness:2px}
+.obra p{color:#565b78;font-size:.96rem}
+@media(max-width:600px){.ano{grid-template-columns:1fr;gap:8px}}
+</style>
+<section id="livros" class="tela">
+<h2>Livros</h2>
+<ul class="estante" id="estante"></ul>
+</section>
+<section id="acervo" class="tela">
+<h2>Acervo</h2>
+<input class="busca" id="q" type="search" placeholder="Busque por título, autor, revista ou ano" aria-label="Buscar no acervo">
+<div class="abas" id="abas"></div>
+<div class="filtros"><span id="conta" role="status"></span><button type="button" id="limpar" hidden>Limpar busca</button>
+<select id="fAno" aria-label="Filtrar por ano"></select>
+<select id="fOrdem" aria-label="Ordenar"><option value="novo">Mais recentes</option><option value="antigo">Mais antigos</option><option value="az">Título de A a Z</option></select></div>
+<ul id="lista"></ul>
+<p id="fonte">Resumos e links dos artigos: OpenAlex e revistas, consulta em 23/12/2026.</p>
+</section>
+
+<style>
+.acoes{list-style:none}
+.acoes li{display:grid;grid-template-columns:100px 1fr;column-gap:20px;border-top:1px solid #e3e5ee;padding:22px 0}
+.acoes li::before{content:attr(data-a);grid-row:span 2;font:700 1.7rem/1.1 "Barlow Semi Condensed",sans-serif;color:#c94a10}
+.acoes h3{font-size:1.45rem}
+@media(max-width:600px){.acoes li{grid-template-columns:1fr}}
+</style>
+<section id="acoes" class="tela">
+<h2 style="color:#c94a10">Ações</h2>
+<ul class="acoes">
+<li data-a="2025"><h3>Especialização em Docência na Educação Infantil</h3><p>Coordenação regional do curso pela líder do grupo.</p></li>
+<li data-a="2024"><h3>Seminário Estadual do LEEI no Pará</h3><p>Encerramento em Santarém, com o tema das memórias formativas na Amazônia paraense.</p></li>
+<li data-a="2023"><h3>Formação continuada em Santarém</h3><p>Curso para professores, coordenadores e gestores de instituições de Educação Infantil.</p></li>
+<li data-a="2015"><h3>Brincando de Sairé e Expressão e Arte</h3><p>Projetos com crianças de pré-escola sobre a cultura local e a livre expressão.</p></li>
+<li data-a="2014"><h3>Cine Pipoca Educativa e PIBID</h3><p>Filmes com debate sobre educação e iniciação à docência em creches e pré-escolas.</p></li>
+<li data-a="2014"><h3>Grupos de estudo quinzenais</h3><p>Encontros regulares com estudantes da UFOPA.</p></li>
+</ul>
+</section>
+<section id="contato" class="tela">
+<img class="peixe" src="marca-b.png" alt=""><h2>Venha conversar com a gente</h2>
+<div class="contato-grade"><figure class="mapa"><svg viewBox="30 30 390 270" role="img" aria-label="Mapa de Santarém com a UFOPA, Unidade Rondon, na Avenida Marechal Rondon">
+<rect class="chao" x="30" y="30" width="390" height="270"/>
+<path class="rio" d="M30 30H420V48L375 56L338 72L294 82L203 83L136 101L100 109L30 124Z"/>
+<text class="nrio" x="210" y="58">Rio Tapajós</text><path class="rondon" d="M154 201L251 180L300 174L417 150M290 175L251 179L154 200M417 149L290 175M154 201L108 211"/><path class="rua" d="M148 174L409 120M408 119L148 173M99 183L56 193M140 175L99 183M56 193L33 197M140 175L148 174"/><path class="rua" d="M365 98L143 146M50 165L124 149M393 92L365 98M143 146L124 149"/><path class="rua" d="M376 174L293 195L231 208M231 208L159 223M159 223L105 235M105 235L80 239"/><path class="rua" d="M145 159L398 105L403 97M83 173L132 161M39 183L83 173M132 161L145 159"/><path class="rua" d="M135 106L100 115M375 61L365 62L338 77L314 85L294 88L203 89L184 92L136 107M318 84L336 80"/><path class="rua" d="M126 65L148 174M159 223L173 293L183 312M166 254L149 173M183 312L175 293L166 254M149 173L139 122M148 174L159 223M136 107L127 65M192 342L183 312M183 312L190 343M139 122L136 107M192 353L193 345"/><text x="262" y="192" transform="rotate(-12 262 192)">Av. Marechal Rondon</text><text x="296" y="154" transform="rotate(-12 296 154)">Av. Mendonça Furtado</text><text x="62" y="157" transform="rotate(-12 62 157)">Av. Rui Barbosa</text><text x="236" y="221" transform="rotate(-13 236 221)">Av. Borges Leal</text><text x="268" y="125" transform="rotate(-12 268 125)">Av. São Sebastião</text><text x="222" y="82" transform="rotate(0 222 82)">Av. Tapajós</text><text x="162" y="240" transform="rotate(78 162 240)">Cuiabá</text>
+<path class="campus" d="M180 183L181 194L187 193L185 182Z"/>
+<circle class="onda" cx="183" cy="188" r="8"/><circle class="ponto" cx="183" cy="188" r="6"/>
+<rect class="placa" x="141" y="160" width="84" height="17" rx="8.5"/><text class="aqui" x="183" y="172" text-anchor="middle">GEPEI na UFOPA</text></svg>
+<figcaption>UFOPA, Unidade Rondon, Prédio H, 3º andar<br>Av. Marechal Rondon, s/n, Caranazal, Santarém, Pará<br>(93) 2101-3624
+<a class="rota" href="https://www.google.com/maps/search/?api=1&query=-2.4288,-54.7317" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.500a2.5 2.5 0 0 1 0 5z"/></svg>Como chegar</a>
+<small>Mapa: © colaboradores do OpenStreetMap</small></figcaption></figure><form class="caixa" id="fale">
+<label>Seu nome<input name="nome" required autocomplete="name"></label>
+<label>Seu e-mail<input name="email" type="email" required autocomplete="email"></label>
+<label>Mensagem<textarea name="msg" rows="5" required></textarea></label>
+<button type="submit">Enviar mensagem</button>
+<p id="aviso" role="status"><a href="mailto:gepei2015@gmail.com">gepei2015@gmail.com</a></p>
+</form></div>
+</section>
+</main>
+
+<style>
+footer{border-top:1px solid #e3e5ee;padding:18px 20px 24px;font-size:.92rem;color:#565b78;text-align:center}
+footer p{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px}
+</style>
+<style>
+body{font-family:Figtree,system-ui,sans-serif;font-size:17px}
+h2,h3,h4,.nucleo b,.linhas li,.abas button,.acoes li::before{font-family:Figtree,sans-serif!important}
+.tela h2{font-weight:300;font-size:clamp(2.4rem,5vw,3.2rem)}
+.linhas li{font-weight:300!important;border-left-width:2px}
+.nucleo b,.abas button,.sub,.acoes h3,.ano h3,.acoes li::before{font-weight:500!important}
+.tela .sub{font-size:1.5rem}
+.busca{border:1px solid #c9cde0;min-height:50px}
+.abas button{font-size:1.08rem;border-bottom-width:2px}
+.obra h4{font-weight:500}
+.ano,.par,.nucleo li,.acoes li,.abas,footer{border-color:#eef0f6!important}
+</style>
+<style>
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+header{position:sticky;top:0;z-index:5;background:#fff;width:100%;padding:14px max(24px,calc(50% - 520px))}
+header>a img{width:104px}
+section{scroll-margin-top:110px}
+.tela{padding:120px 0 0}
+#contato{text-align:center;padding-bottom:110px}
+.mail{font-size:clamp(1.3rem,3.4vw,2rem);font-weight:300;margin-bottom:18px}
+.mais{display:block;margin:12px auto 0;background:none;border:1px solid #c9cde0;border-radius:30px;padding:12px 28px;cursor:pointer}
+@media(max-width:700px){header{padding:10px 12px;gap:4px}header>a img{width:80px}nav{gap:2px 14px;justify-content:center}nav a{font-size:.92rem;padding:4px 0}.tela{padding-top:80px}section{scroll-margin-top:130px}}
+</style>
+<footer><ul id="marcas"></ul></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const el=(t,txt,cls)=>{const e=document.createElement(t);if(txt)e.textContent=txt;if(cls)e.className=cls;return e};
+const sem=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
+const roda=[["Sinara Almeida da Costa","Líder do grupo"],["Rosimeire Costa de Andrade Cruz","Líder do grupo"],["Silvia Helena Vieira Cruz","Pesquisadora"],["Jorgiana Ricardo Pereira","Pesquisadora"],["Géssica de Aguiar Lima","Doutora formada no grupo, 2024"],["Jeyse Sunaya Almeida de Vasconcelos","Doutora formada no grupo, 2025"],["Leide Daiana Marques da Silva","Doutoranda"]];
+
+const gente={
+"Mestrandas e mestrandos":["Aline Karina Ferreira Silva","Ivanilza Fernandes do Nascimento","Lúcia Pinto Viana","Márcio Guimarães de Araújo","Marlene Yuki Suzuki Freitas","Rosimara Carvalho de Souza Mendonça"],
+"Mestras no grupo":["Ena Carina dos Santos Oliveira","Eusivane Maria Xavier Nunes","Ilana Silva da Silva","Odavilma Calado Pompermaier"],
+"Graduação":["Amanda Kathryn Santos de Sousa","Caroline Santos da Silva","Elizana Oliveira da Silva","Leandro Oliveira Laurindo","Marilia de Lima Paixão","Rosicleia Rodrigues dos Santos","Sileilde Azevedo Ribeiro","Thainá de Almeida Melo"],
+"Já passaram pela roda":["Ádma Sarmento Guimarães","Adria Juliana Vasconcelos Sousa da Silva","Alana Barbosa","Aline Santos Marques","Bruna Brito Ramos","Bruna Roberta Feleol Marques","Célia Maria Guimarães Santos","Daiane Samara Bezerra Rocha","Daniela Pereira Trindade","Denise Maria Magalhães da Silva","Ediane Sena Almeida","Eliane Cristina Flexa Duarte","Erivelton Ferreira Sá","Flávia Pereira Sales","Francisco Egon da Conceição Pacheco","Geise Batista Damasceno","Hergos Ritor Fróes de Couto","Igor Montiel Martins Cunha","Janaina Ribeiro da Silva","Jessica Mayara Alves Tapajós","Jucenira Alves da Silva","Juliany Goudinho Xavier","Kassya Christinna Oliveira Rodrigues","Kelúbia Ingrid Moreira Galvão de Oliveira","Laianna Gabriela Ferreira Santos","Lóide Oliveira Panza","Luciana Ludgerio Nogueira","Luclécia Patrocínio de Jesus","Luiz Percival Leme Britto","Madma Laine Colares Gualberto","Maria Giovanna Machado Xavier","Milca Aline Gualberto Lopes","Nilza Fernandes da Silva","Rivanildo Monteiro Coutinho","Rosenilma Branco Rodrigues","Rosianne de Sousa Valente","Sabrina Maiara de Sousa Duarte","Silvia Eletícia Santos do Nascimento","Suely Amaral Mello","Talita Ananda Corrêa","Tania Suely Azevedo Brasileiro"]};
+
+const R='https://repositorio.ufopa.edu.br/items/';
+/* [nível, ano, autoria, título, id no repositório] */
+const T=[
+["m",0,"Aline Karina Ferreira Silva","Ação pedagógica e currículo na Educação Infantil: uma análise histórico-cultural na região oeste do Pará"],
+["m",0,"Ivanilza Fernandes do Nascimento","Currículo e cultura na Educação Infantil pública: diálogo e confrontos à luz da teoria histórico-cultural"],
+["m",0,"Marlene Yuki Suzuki Freitas","Olhar, registrar e refletir: a documentação pedagógica como elo entre infância e território na Amazônia"],
+["d",0,"Leide Daiana Marques da Silva","Programa Leitura e Escrita na Educação Infantil (LEEI): aproximações e distanciamentos entre o proposto e o vivenciado"],
+["m",0,"Márcio Guimarães de Araújo","As contribuições da Educação Infantil na vida das crianças quilombolas: perspectivas de professoras da comunidade"],
+["d",2025,"Jeyse Sunaya Almeida de Vasconcelos","Os desafios e possibilidades para fazer das interações e brincadeiras eixos norteadores do currículo de uma turma pré-escolar em Santarém-PA"],
+["m",2025,"Ilana Silva da Silva","O trabalho com a escrita na Educação Infantil: uma perspectiva de Suely Amaral Mello"],
+["m",2025,"Eusivane Maria Xavier Nunes","A presença do brincar de faz de conta na rotina da pré-escola em uma instituição pública de Aveiro, Pará"],
+["d",2024,"Géssica de Aguiar Lima","Documentação pedagógica do brincar de crianças pequenas na Educação Infantil: condições e possibilidades de efetivação"],
+["m",2023,"Juliany Xavier de Sousa","Diretrizes curriculares nacionais para a Educação Infantil (2009): repercussões nas produções que abordam o brincar","a0ca385e-0ebc-4cfd-80e0-603bfd8840ba"],
+["m",2023,"Simone Kelly Rabelo Martins","Produção acadêmico-científica sobre cultura escrita na Educação Infantil em periódicos brasileiros","6cb4b95f-a5f1-474d-a79f-614408820cca"],
+["m",2023,"Luclécia Patrocínio de Jesus","Leitura e escrita na Educação Infantil: análise dos vídeos divulgados no YouTube","a288722c-3aca-48b2-b6c3-ae1284f17e22"],
+["m",2021,"Célia Maria Guimarães Santos","Planejamento na Educação Infantil: significado para a prática pedagógica em Santarém-PA","37521627-2b70-4526-9289-a1eb1c481709"],
+["m",2021,"Leide Daiana Marques da Silva","Leitura-escrita na pré-escola: percepções e prática de uma professora em Santarém-PA","7cb7ef13-9d82-434b-a87f-bda0c3da96e9"],
+["m",2020,"Jéssica Mayara Alves Tapajós","Artes visuais à luz da teoria histórico-cultural em um centro municipal de Educação Infantil de Santarém-PA","72d49ba1-7c62-448d-9cc1-fcbb88f37454"],
+["m",2020,"Francisco Egon da Conceição Pacheco","Num tempo do era... Foi o principezinho (des)encantado: contação de histórias, imaginação, Educação Infantil","8a2725c5-d760-4660-81d8-b433fc03f3c1"],
+["m",2019,"Odavilma Calado Pompermaier","A prática com a cultura escrita na Educação Infantil: desafios e possibilidades","39ce4e17-bbf8-485f-8b90-64fca1184d9a"],
+["m",2019,"Ena Carina dos Santos Oliveira","Abordagens curriculares internacionais para Educação Infantil: o lugar que a criança ocupa","8970d700-8a74-4d4f-b754-d9ffb7c1134e"],
+["m",2019,"Rivanildo Monteiro Coutinho","O docente masculino de Educação Infantil na Amazônia: como se percebe e é percebido em Oriximiná/PA","ea7c3815-d050-4a55-b753-715a90a13e97"],
+["m",2018,"Rosianne de Sousa Valente","Eu ainda não falei, eu quero falar! Os sentidos de escrita atribuídos por crianças pré-escolares","09d58d29-ac2d-4bdd-aba3-50d8ba5cbaff"],
+["m",2018,"Jeyse Sunaya Almeida de Vasconcelos","Vivências de crianças ribeirinhas da Amazônia e seu processo de humanização na creche","d0795097-262a-4171-95b4-43cc65404cee"],
+["m",2018,"Géssica de Aguiar Lima","A brincadeira de faz de conta de papéis sociais e a constituição da personalidade das crianças na pré-escola","4b934834-3838-4cc2-946f-2d16d3e7e560"],
+["m",2017,"Talita Ananda Corrêa","Proposta pedagógica de tempo integral na Educação Infantil: análise de uma realidade","06651133-d717-48e2-aa4c-e1abbfb5069d"],
+["m",2017,"Erivelton Ferreira Sá","Movimentos amplos na Educação Infantil: experiências das crianças em uma UMEI de Santarém","46804ce3-bb45-4ad7-a3d2-63ba71d4afb5"]];
+
+const P={
+"Artigos":[
+["Estágio e aprendizagem da docência na Educação Infantil: percepções de alunos do curso de Pedagogia","Costa, Cruz e Silva. Educação (Santa Maria), 2025"],
+["BNCC in pedagogical projects of quilombola school education units in the Amazon","Cruz, Colares, Silva e Costa. Práxis Educacional, 2025"],
+["A brincadeira na Educação Infantil: uma análise de enunciados publicados no YouTube","Silva e Costa. Educação em Análise, 2024"],
+["Entre o dito e o não dito","Silva e Costa. Momento: Diálogos em Educação, 2023"],
+["Contação de história","Pacheco, Britto e Costa. HISTEDBR On-line, 2023"],
+["A Base Nacional Comum Curricular e o ensino da leitura-escrita na Educação Infantil","Guimarães, Britto, Pompermaier e Costa. Matraga, 2022"],
+["Planejamento na Educação Infantil: significado para a prática pedagógica","Santos e Costa. Cocar, 2022"],
+["A brincadeira de faz de conta de papéis sociais: uma reelaboração criativa da criança","Lima e Costa. EccoS, 2021"],
+["O balanço de uma década das diretrizes curriculares nacionais para a Educação Infantil","Cruz e Costa. Exitus, 2021"],
+["Educação Infantil e pandemia: reflexões necessárias para se pensar num recomeço","Costa. Zero-a-Seis, 2020"],
+["A brincadeira de faz de conta de papéis sociais na produção acadêmica brasileira (2010-2016)","Lima e Costa. HISTEDBR On-line, 2020"],
+["As singularidades da Amazônia na brincadeira de faz de conta da pré-escola","Lima e Costa. Cadernos de Pesquisa, 2020"],
+["Aprendizagem da criança: relação entre a BNCC e a Teoria Histórico-Cultural","Tapajós, Costa e Santos. Educação em Revista, 2020"],
+["Avaliação na Educação Infantil: concepções de uma professora de creche ribeirinha","Costa, Vasconcelos e Santos. Tempos e Espaços em Educação, 2019"],
+["Educação Infantil: história, formação e desafios","Colares, Costa e Fonseca. Educação & Formação, 2019"],
+["A brincadeira de faz de conta: impactos pedagógicos a partir de uma formação continuada","Lima e Costa. Linguagens, Educação e Sociedade, 2018"],
+["Leitura e escrita na perspectiva de professoras pré-escolares na Amazônia paraense","Costa, Valente e Rêgo. Práxis Educacional, 2018"],
+["Os papéis assumidos pela professora de Educação Infantil e a sua formação","Costa e Colares. Educa, 2017"],
+["Infância, criança, Educação Infantil e papel do professor na perspectiva de docentes","Costa. Amazônica, 2017"],
+["O perfil dos professores de Educação Infantil do município de Santarém-PA","Santos e Costa. Exitus, 2016"],
+["Mal-estar docente: reflexões sobre os desconfortos presentes na profissão","Aguiar, Pereira e Costa. Educação e Emancipação, 2015"],
+["'Eu caçador de mim': a identidade profissional do professor de Educação Infantil","Costa. Exitus, 2014"]],
+"Livros":[
+["Conhecimento e formação na educação escolar, 2ª ed.","Britto e Costa (orgs.). CRV, 2021"],
+["Ensaios e relatos em Educação Infantil","Costa (org.). CRV, 2017"],
+["Desafios para a docência na Educação Infantil no século XXI","Costa e Brasileiro (orgs.). CRV, 2017"],
+["Teoria histórico-cultural na Educação Infantil: conversando com professoras e professores","Costa e Mello (orgs.). CRV, 2017"],
+["Educação Integral: concepções e práticas","Costa e Colares (orgs.). CRV, 2016"],
+["A Educação Infantil no centro do debate","Colares e Costa (orgs.). CRV, 2016"],
+["Orientações Curriculares para a Educação Infantil","Costa, Leitão, Oliveira e Andrade. SEDUC, 2011"]],
+"Capítulos desde 2020":[
+["O currículo na pré-escola em Juruti, Pará","Nascimento e Costa. Educação e realidade amazônica, 2025"],
+["Olhar, registrar e refletir: a documentação pedagógica como elo entre infância e território","Freitas e Costa. Educação e realidade amazônica, 2025"],
+["Leitura com bebês: um enfoque na BNCC","Sales, Panza, Britto e Costa. UFOPA, 2024"],
+["Educação Infantil e relações étnico-raciais nas dissertações e teses da Capes","Andrade e Costa. UFOPA, 2024"],
+["Interações e brincadeiras como eixos norteadores do currículo","Vasconcelos e Costa. Alumia, 2023"],
+["O trabalho com artes visuais na Educação Infantil: que apontam as pesquisas","Tapajós e Costa. CRV, 2021"],
+["Contação de histórias na Educação Infantil: convite à fabulação","Pacheco e Costa. CRV, 2021"],
+["Relação família-escola na Educação Infantil em tempos de pandemia","Costa. EDUFBA, 2021"],
+["Vigotski, Elkonin e a brincadeira de faz de conta de papéis sociais","Lima e Costa. Santarém, 2021"],
+["A documentação pedagógica das brincadeiras de faz de conta","Lima e Costa. Santarém, 2020"]]};
+
+
+
+const DOI={"BNCC in pedagogical projects of quilombola school education units in the Amazon": "10.22481/praxisedu.v21i52.17304", "A brincadeira na Educação Infantil: uma análise de enunciados publicados no YouTube": "10.5433/1984-7939.2024v9n2p516", "Entre o dito e o não dito": "10.14295/momento.v32i01.14561", "Contação de história": "10.20396/rho.v23i00.8673879", "Planejamento na Educação Infantil: significado para a prática pedagógica": "10.51913/cocar.v17i35.5763", "Aprendizagem da criança: relação entre a BNCC e a Teoria Histórico-Cultural": "10.36311/2236-5192.2020.v21n02.02.p9", "A brincadeira de faz de conta de papéis sociais na produção acadêmica brasileira (2010-2016)": "10.20396/rho.v20i0.8655337", "Avaliação na Educação Infantil: concepções de uma professora de creche ribeirinha": "10.20952/revtee.v12i31.9195", "Educação Infantil: história, formação e desafios": "10.25053/redufor.v4i12.1270", "Leitura e escrita na perspectiva de professoras pré-escolares na Amazônia paraense": "10.22481/praxis.v14i29.4103", "Os papéis assumidos pela professora de Educação Infantil e a sua formação": "10.26568/2359-2087.2017.2667"};
+
+function botoes(alvo,itens,fn){itens.forEach(([v,r],i)=>{const b=el('button',r);b.type='button';b.dataset.v=v;b.setAttribute('aria-pressed',!i);b.onclick=()=>{alvo.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(v)};alvo.append(b)})}
+
+roda.forEach(([n,p])=>{const li=el('li');li.append(el('b',n),el('span',p));$('#nucleo').append(li)});
+const verGente=k=>$('#gente').replaceChildren(...gente[k].map(n=>el('li',n)));
+botoes($('#fPessoas'),Object.keys(gente).map(k=>[k,k]),verGente);verGente(Object.keys(gente)[0]);
+
+const ano=r=>+r.match(/(\d{4})\D*$/)[1];
+const semAno=([t,r])=>({t,r:r.replace(/, \d{4}$/,''),a:ano(r)});
+const OA={"Estágio": ["10.5902/1984644488099", "https://periodicos.ufsm.br/reveducacao/article/download/88099/66454", 1, ["Sinara Almeida da Costa", "Rosimeire Costa de Andrade Cruz", "Leide Daiana Marques da Silva"]], "BNCC in": ["10.22481/praxisedu.v21i52.17304", "https://periodicos2.uesb.br/praxis/article/download/17304/10431", 0, ["Rosimeire Costa de Andrade Cruz", "Maria Lília Imbiriba Sousa Colares", "Kátia Cristina Fernandes e Silva", "Sinara Almeida da Costa"]], "A brincadeira na Educação": ["10.5433/1984-7939.2024v9n2p516", "https://ojs.uel.br/revistas/uel/index.php/educanalise/article/download/48681/50551", 1, ["Janaina Ribeiro da Silva", "Sinara Almeida da Costa"]], "Entre o dito": ["10.14295/momento.v32i01.14561", "", 1, ["Leide Daiana Marques da Silva", "Sinara Almeida da Costa"]], "Contação": ["10.20396/rho.v23i00.8673879", "https://periodicos.sbu.unicamp.br/ojs/index.php/histedbr/article/download/8673879/33649", 1, ["Francisco Egon da Conceição Pacheco", "Luiz Percival Leme Britto", "Sinara Almeida da Costa"]], "A Base Nacional": ["10.12957/matraga.2022.64563", "https://www.e-publicacoes.uerj.br/index.php/matraga/article/download/64563/41599", 2, ["Ádma Sarmento Guimarães", "Luiz Percival Leme Britto", "Odavilma Calado Pompermaier", "Sinara Almeida da Costa"]], "A brincadeira de faz de conta de papéis sociais: uma": ["10.5585/eccos.n56.13460", "https://periodicos.uninove.br/eccos/article/download/13460/8784", 1, ["Géssica de Aguiar Lima", "Sinara Almeida da Costa"]], "O balanço": ["10.24065/2237-9460.2015v1n1id1666", "http://www.ufopa.edu.br/portaldeperiodicos/index.php/revistaexitus/article/download/1666/1038", 5, ["Sinara Almeida da Costa", "Rosimeire Costa de Andrade Cruz"]], "A brincadeira de faz de conta de papéis sociais na": ["10.20396/rho.v20i0.8655337", "https://periodicos.sbu.unicamp.br/ojs/index.php/histedbr/article/download/8655337/22314", 2, ["Géssica de Aguiar Lima", "Sinara Almeida da Costa"]], "As singularidades": ["10.18764/2178-2229.v28n3p141-166", "https://www.periodicoseletronicos.ufma.br/index.php/cadernosdepesquisa/article/download/9554/8552", 1, ["Géssica de Aguiar Lima", "Sinara Almeida da Costa"]], "Aprendizagem da criança": ["10.36311/2236-5192.2020.v21n02.02.p9", "https://revistas.marilia.unesp.br/index.php/educacaoemrevista/article/download/9845/6544", 11, ["Sinara Almeida da Costa", "Jéssica Alves Tapajós", "Célia Maria Guimarães Santos"]], "Avaliação": ["10.20952/revtee.v12i31.9195", "", 5, ["Sinara Almeida da Costa", "Jeyse Sunaya Almeida de Vasconcelos", "Célia Maria Guimarães Santos"]], "A brincadeira de faz de conta: impactos": ["10.26694/les.v1i1.7762", "https://periodicos.ufpi.br/index.php/lingedusoc/article/download/1150/1000", 2, ["Géssica de Aguiar Lima", "Sinara Almeida da Costa"]], "Leitura e escrita": ["10.22481/praxis.v14i29.4103", "https://periodicos2.uesb.br/index.php/praxis/article/download/4103/3357", 1, ["Sinara Almeida da Costa", "Rosianne de Sousa Valente", "Hanna Helen da Silva Rêgo"]], "Os papéis": ["10.26568/2359-2087.2017.2667", "http://www.periodicos.unir.br/index.php/EDUCA/article/download/2667/1958", 1, ["Sinara Almeida da Costa", "Maria Lília Imbiriba Sousa Colares"]], "Infância, criança": ["", "https://www.periodicos.ufam.edu.br/index.php/amazonica/article/download/4662/3789", 0, ["Sinara Almeida da Costa"]], "O perfil": ["", "https://portaldeperiodicos.ufopa.edu.br/index.php/revistaexitus/article/download/22/22", 2, ["Laianna Gabriela Ferreira Santos", "Sinara Almeida da Costa"]], "Mal-estar": ["", "https://periodicoseletronicos.ufma.br/index.php/reducacaoemancipacao/article/download/4220/2244", 12, ["Terezinha do Socorro Lira Pereira", "Alessandra Lima Aguiar", "Sinara Almeida da Costa"]], "'Eu caçador": ["", "https://portaldeperiodicos.ufopa.edu.br/index.php/revistaexitus/article/download/123/123", 4, ["Sinara Almeida da Costa"]]},NOVO=["Infâncias e crianças ribeirinhas da Amazônia paraense: brincadeiras no cotidiano como elemento da organização do meio educativo na Educação Infantil", "Jeyse Sunaya Almeida de Vasconcelos e Sinara Almeida da Costa. Amazônida, 2024", "10.29280/rappge.v9i1.12231", "https://periodicos.ufam.edu.br/amazonida/article/download/12231/9264", 3],EXTRA={"Estágio": {"r": "Neste artigo, tomamos como objetivo compreender como estudantes do curso de Pedagogia, de duas universidades federais do Norte e Nordeste do País, perceberam a aprendizagem da docência na primeira etapa da Educação Básica a partir do Estágio em Educação Infantil (EEI). Com base na Teoria Histórico-Cultural – THC (Vygotsky, 2000; 2018) e na Relação com o Saber (Charlot, 2020), dialogamos com as narrativas de seis aprendizes registradas em portfólios e relatórios reflexivos (PR) e (RR), respectivamente, escolhidos com base na sua extensão, fundamentação teórica e reflexões aprofundadas de seus autores, sobre diversas vivências oportunizadas pelo EEI, partindo de indagações relativas ao tema em questão. Os resultados indicaram que a experiência do EEI, na perspectiva dos estudantes, constituiu-se em experiência fulcral para a aprendizagem de especificidades que caracterizam o ofício de ser professor de bebês, crianças bem pequenas e pequenas. A busca por conhecimentos teóricos e novos procedimentos pedagógicos parecem tê-los instigado a querer ir além do que observaram nas instituições de Educação Infantil (EI), fortalecendo uma procura constante de aperfeiçoamento e de ressignificação de suas práxis.", "k": ["Estágio", "Educação Infantil", "Formação"]}, "BNCC in": {"r": "Este artigo trata de uma pesquisa cujo intento foi analisar a presença e articulação de conceitos e proposições da Base Nacional Comum Curricular (BNCC) referentes à Educação Infantil nos Projetos Políticos Pedagógicos (PPP) de cinco escolas quilombolas que atendem Educação Infantil na Região Amazônica. De abordagem qualitativa e caráter exploratório, a investigação inspirou-se na análise documental (Yonaha, 2024). Seus resultados indicaram que a BNCC consta nos documentos analisados com pouca sintonia entre estes e o texto apresentado pelas escolas. Os campos de experiência foram referidos em três unidades, mas incongruentes aos objetivos estabelecidos nos PPP. Os objetivos de aprendizagem, mencionados em duas escolas, carecem de detalhamento. Os direitos de aprendizagem e desenvolvimento figuraram em citações diretas, porém, sem relação com o PPP. Tudo isso sugere a frágil formação dos docentes e dos técnicos da secretaria de educação que orientam a elaboração dos PPP e semelhanças entre os processos de construção e implementação da BNCC e dos documentos curriculares institucionais.", "k": ["Educação infantil quilombola", "Marcos legais", "Currículo"]}, "A brincadeira na Educação": {"r": "Este trabalho é proveniente de uma pesquisa de mestrado que teve como objetivo analisar os enunciados presentes em vídeos publicados no Youtube sobre a brincadeira na educação infantil. Buscou-se identificar o que está sendo produzido sobre a brincadeira em vídeos publicados no Youtube, refletindo sobre as concepções contidas nas falas dos apresentadores dos vídeos, além de verificar os apontamentos sobre o papel dos professores na brincadeira. Os pressupostos teóricos do estudo estão fundamentados em Vigotski (2008, 2010); Elkonin (2009); Leontiev (1978) que trazem discussões sobre a brincadeira como atividade guia do desenvolvimento da criança em idade pré-escolar. Por meio da pesquisa realizada na plataforma do Youtube, foram selecionados para análise 28 vídeos delimitados conforme os seguintes critérios: 1) vídeos da área da educação destinados a professores; 2) vídeos que não ultrapassassem 30 minutos de duração. Os resultados revelam as diferentes concepções sobre a brincadeira. Alguns consideram-na como atividade que contribui para o ensino de conteúdos, enquanto outras destacam a importância da brincadeira livre para o pleno desenvolvimento infantil. Os vídeos também apontam a importância do papel dos professores para o desenvolvimento do brincar, enfatizando práticas como: a observação, a organização dos espaços onde se brinca e o planejamento.", "k": ["Brincadeira", "Desenvolvimento", "Educação Infantil", "YouTube"]}, "Entre o dito": {"r": "O presente artigo entende que a leitura-escrita é, com frequência, uma atividade que ocupa grande parte do trabalho com crianças pré-escolares. Tendo em vista ser um tema que ainda gera polêmicas e contradições na área, essa pesquisa buscou verificar a tensão em torno do trabalho com a leitura-escrita na pré-escola através das percepções e prática de uma professora. Para isso, traçamos um caminho de análise que inicia nas experiências de vida e envereda para as estruturas coletivas que formaram as percepções da professora e como esta vem praticando a leitura-escrita na sala de atividades. Há interlocução direta com precursores da Teoria Histórico-Cultural. A produção dos dados se deu a partir da observação não participante e entrevistas inspiradas no modelo recorrente. Os registros foram feitos em diário de campo, filmagens e fotografias, analisados com o apoio do paradigma indiciário. Os dados revelam o predomínio do saber cotidiano sobre o fazer pedagógico com a leitura-escrita na turma analisada. Percebemos que os espaços e os momentos da rotina em que a leitura-escrita se manifestou com mais frequência limitaram-se ao interior da sala de atividades e de maneira estrita. Notamos ainda que os fatores que geraram tensão nos relatos e ações da professora, no que se refere ao tema desse estudo, estavam relacionados à base de sua formação e foram mantidos pela prevalência de um saber advindo de interpretações rasas, inerentes a diferentes tendências pedagógicas e presentes no cotidiano da escola.", "k": ["Leitura-escrita", "Educação Infantil", "Teoria Histórico-Cultural"]}, "Contação": {"r": "Este ensaio enfoca a contação de história tendo por base a tese de que ela se realiza no movimento vivo da unidade social entre quem narra, quem ouve e a história narrada. Refutando sua concepção mais frequente de fundo subjetivista e relativista, sustenta-se, com base em Lev Vigotski, o caráter essencialmente histórico-cultural da subjetividade e da imaginação e que apenas nessa dimensão se pode compreender sua pertinência cultural e pedagógica. A contação de história não é uma atividade simples, exigindo suporte conceitual e sensibilidade artística por parte de quem conta. Pedagogicamente, a experiência cultural da criança necessita ser ampliada, pluralizada ao máximo, e a contação de história representa uma possibilidade nesta direção.", "k": ["Contação de história", "Unidade social", "Vigotski", "Educação"]}, "A Base Nacional": {"r": "O estudo investiga como a BNCC-Educação Infantil trata a aquisição do Sistema de Escrita Alfabética nessa etapa de ensino. Para tanto, consideram-se duas tendências teóricas na discussão da temática que compreendem o processo de apropriação da escrita a partir de perspectivas diferentes – identificadas como sistematista e não-sistematista. Procurou-se identificar em que aporte teórico ou tendência pedagógica a BNCC se ancora, de modo a verificar os objetivos de aprendizagem e desenvolvimento propostos no campo de experiência “escuta, fala, pensamento e imaginação” da BNCC, que foca diretamente o tema da escrita. Dentre os resultados, aponta-se que a BNCC compreende ser responsabilidade da Educação Infantil a introdução de conhecimentos relativos ao sistema de escrita, embora de forma mitigada, e, ao mesmo tempo, contraditoriamente, incorpora a perspectivas das múltiplas linguagens e do trabalho não diretivo.", "k": ["Educação Infantil", "Alfabetização", "Sistema de Escrita Alfabética", "Leitura e escrita", "BNCC"]}, "A brincadeira de faz de conta de papéis sociais: uma": {"r": "Este estudo almeja compreender de que forma as crianças ressignificam, por meio da brincadeira de faz de conta, situações sociais de argumento do trabalho vivenciadas por elas no processo de desenvolvimento da personalidade e, especificamente, identificar as funções psíquicas superiores envolvidas nessa atividade, bem como destacar o papel da professora nesse processo. Provém de uma pesquisa de mestrado que buscou compreender de que forma a brincadeira de faz de conta de papéis sociais contribui no desenvolvimento da personalidade das crianças, segundo os pressupostos da Teoria Histórico Cultural. De cunho experimental, os dados da pesquisa foram produzidos em uma Unidade Municipal de Educação Infantil (UMEI) do município de Santarém, PA, por meio de observações da rotina das crianças e de dupla intervenção: inserção de brinquedos no contexto educativo e formação continuada junto à professora participante da pesquisa sobre a brincadeira de faz de conta de papéis sociais. Os dados foram registrados em vídeos, fotografias e diário de campo. Os resultados revelam que a brincadeira de faz de conta de papéis sociais possibilita efeitos educativos que exercem influência sobre o desenvolvimento da personalidade das crianças que, ao brincarem, representam as regras, conteúdos e temas advindos das relações sociais. As crianças representaram, no faz de conta, dentre outros aspectos, papéis sociais de argumento do trabalho, expressando como percebem as relações de poder do sistema capitalista de produção.", "k": ["Brincadeira de faz de conta", "Educação Infantil", "Trabalho"]}, "O balanço": {"r": "O presente artigo tem como objetivo apresentar um balanço do que foi produzido em trabalhos científicos na área de Educação Infantil na primeira década após a promulgação das Diretrizes Curriculares Nacionais para a Educação Infantil - DCNEI (BRASIL, 2009). Seu principal aporte teórico é Leontiev (1978), que defende a ideia que é através da educação que o homem torna-se humano em sua essência. Resulta de uma pesquisa do tipo “Estado da Arte” que, através de uma metodologia inventariante e descritiva, fez o levantamento das produções acadêmicas sobre as DCNEI (BRASIL, 2009) no período de 2010 a 2020 em três plataformas eletrônicas: Catálogo de Teses e Dissertações da Coordenação de Aperfeiçoamento de Pessoal de Nível Superior - CAPES, Google Acadêmico e ResearchGate. Seus resultados apontam os temas de maior destaque nas pesquisas e que envolvem a compreensão de currículo em sua episteme, perpassando por reflexões acerca das teorias, concepções e conceitos que o compõem. Em contrapartida, assuntos como o brincar, as interações, a educação para as relações étnico-raciais, a avaliação e a prática com bebês, fundamentais para a efetivação de um currículo que considere a criança como centro, ainda são pouco explorados ou sequer aparecem entre os temas focalizados. Além disso, evidenciam inúmeros desafios que precisam ser enfrentados pela comunidade acadêmico-científica em relação ao currículo na Educação Infantil e suas especificidades, o que possibilita a ampliação dos debates sobre o tema.", "k": ["Diretrizes Curriculares Nacionais para a Educação Infantil", "Estado da Arte", "Currículo"]}, "A brincadeira de faz de conta de papéis sociais na": {"r": "Esta pesquisa tem como objetivo investigar a produção científico-acadêmica sobre as brincadeiras de faz de conta de papéis sociais no contexto da educação infantil, especificamente na pré-escola, nos trabalhos publicados no período de 2010 à 2016, nos bancos de dados da Scientific Eletronic Library Online (SCIELO), Coordenação de Aperfeiçoamento de Pessoal de Nível Superior (CAPES) e no Grupo de Trabalho “Educação de Criança de 0 a 6 anos (GT07), das Reuniões Anuais da Associação Nacional de Pós-Graduação e Pesquisa em Educação (ANPEd). Com base em princípios da Teoria Histórico Cultural, a priori, foi feita a seleção das pesquisas que trouxeram a brincadeira de faz de conta na temática. Depois, através da leitura minuciosa dos resumos, foram selecionadas as pesquisas que trataram do objeto estudado e que indicaram a importância do meio social para o processo de humanização das crianças. Vinte e cinco trabalhos foram categorizados conforme discussões de temáticas afins. Os resultados revelam que as condições de vida das pessoas interferem no modo como as crianças brincam e percebem o meio social; o professor precisa participar e viabilizar a brincadeira de faz de conta, planejando, enriquecendo os contextos, intervindo e avaliando as crianças no momento do brincar. Além disso, constatou-se serem poucos os registros, em nível nacional, de pesquisas que investiguem o brincar de faz de conta de crianças das cidades da Amazônia.", "k": ["Brincadeiras de faz de conta", "Educação Infantil", "Teoria Histórico-Cultural"]}, "As singularidades": {"r": "O artigo é proveniente de uma pesquisa de mestrado cujo objetivo é compreender de que forma a brincadeira de faz-de-conta de papéis sociais contribui no desenvolvimento da personalidade das crianças na pré-escola. Nesse sentido, buscou-se compreender de que forma as crianças ressignificam situações sociais vivenciadas por elas através da brincadeira de faz-de-conta e identificar as funções psíquicas superiores envolvidas nessa atividade. Os pressupostos teórico-metodológicos inspiram-se nos estudos de Vigotski e seus seguidores. A brincadeira de faz-de-conta de papéis sociais, atividade guia do desenvolvimento infantil na pré-escola, permite a compreensão e reflexão sobre o cotidiano e se constitui como atividade essencial na formação das funções psíquicas superiores, dentre elas a imaginação, a função simbólica da consciência e controle da vontade. A pesquisa se caracteriza como estudo experimental realizado em uma Unidade Municipal de Educação Infantil (UMEI) do município de Santarém, PA. Foram realizadas observações da rotina das crianças e intervenção junto a professora de uma turma pré-escolar, com foco em estudos formativos sobre a brincadeira de faz-de-conta de papéis sociais. Os dados foram registrados em diário de campo, fotografias e vídeos. Os resultados revelam que a brincadeira de faz-de-conta de papéis sociais possibilita efeitos educativos que exercem influência sobre o desenvolvimento da personalidade das crianças que, ao brincarem, representam as regras, conteúdos e temas advindos das relações sociais. As crianças representaram, no faz-de-conta, dentre outros aspectos, papéis sociais de argumento da particularidade regional, expressando as singularidades do meio em que vivem.", "k": ["Brincadeiras de faz-de-conta", "Personalidade", "Pré-escola"]}, "Aprendizagem da criança": {"r": "O artigo aborda o processo de aprendizagem da criança de acordo com Base Nacional Comum Curricular e como a Teoria Histórico Cultural explica esse processo, especificamente analisa os pontos em comuns e ou divergentes no que diz respeito a educação dos pequenos. Compreende-se que o conceito de criança passou por diferentes caracterizações e ou descrições ao longo da história da humanidade. Os resultados apontam que, de certa forma, esse conceito era definido de acordo com o contexto histórico, social e político quando a elaboração das legislações vigentes em cada período da história. No Brasil, a partir da Constituição Federal de 1988, foram institucionalizados direitos para a criança, dentre eles, o direito à educação e, baseado nessa lei, outras foram sendo implementadas até o que se tem na atualidade: a Base Nacional Comum Curricular, uma normativa que reconhece a criança em suas múltiplas etapas de aprendizagem, porém, não esclarece o que fazer de fato para que a criança aprenda e se desenvolva de forma integral, um dos princípios da Teoria Histórico Cultural.", "k": ["Base Nacional Comum Curricular", "Educação Infantil", "Teoria Histórico-Cultural"]}, "Avaliação": {"r": "Este estudo objetivou conhecer a concepção de uma professora de creche ribeirinha sobre avaliação na educação infantil, identificar os instrumentos avaliativos utilizados por ela e compreender de que forma os utiliza em suas práticas. A metodologia constou da realização de observações da rotina das crianças e de entrevista com a professora da turma investigada. A professora afirmou reconhecer que o processo de avaliação da criança é necessário e importante para a mediação de sua aprendizagem e desenvolvimento e que tal processo serve como referência para compor suas práticas pedagógicas. No entanto, a docente parece não saber como realizá-lo cotidianamente, uma vez que em nenhum momento durante a investigação foi percebido qualquer tipo de registro feito por ela. Provavelmente muitos dos equívocos relacionados ao entendimento da professora a respeito da avaliação nesta etapa educacional se justifica na concepção, ainda presente, de que esta possui caráter meramente classificatório.", "k": ["Avaliação", "Professora", "Creche"]}, "A brincadeira de faz de conta: impactos": {"r": "Este trabalho objetiva verificar os impactos de uma formação continuada na prática pedagógica de uma professora de pré-escola de Santarém, Pa. Para isso, procura caracterizar a prática pedagógica antes e durante a formação continuada e identificar as mudanças ocorridas no trabalho docente a partir dessa formação. A formação teve como objetivo fomentar o planejamento, o enriquecimento e a problematização da brincadeira de faz-de-conta de papéis sociais para o desenvolvimento da personalidade das crianças, na perspectiva de Vigotski e seus seguidores. Além dos encontros de formação, acompanhouse o planejamento docente, procurando pensar, junto com a professora, como a brincadeira de papéis sociais poderia ser desenvolvida com a turma. A investigação foi dividida em duas fases: o período exploratório e o de intervenção/observação. Produziu-se os dados conforme observações e intervenções (formação continuada; inserção de brinquedos na sala de atividades). Os resultados das análises, fundamentados em princípios do métodogenético-experimental/análise microgenética, revelam a importância do planejamento, da organização dos espaços e do tempo, bem como da observação do brincar livre na rotina escolar para o desenvolvimento da brincadeira de faz-de-conta de papéis sociais, que está diretamente ligada ao desenvolvimento da personalidade das crianças. A formação continuada possibilitou transformações na prática educativa da professora, que passou a compreender melhor, entre outros aspectos da prática docente, o seu papel diante da atividade guia do desenvolvimento infantil. Nesse estudo, todavia, não foi constatada a participação das crianças nos momentos de planejamento das atividades e da rotina.", "k": ["Brincadeira de faz de conta", "Formação continuada", "Prática pedagógica"]}, "Leitura e escrita": {"r": "Esta pesquisa, pautada nos pressupostos da Teoria Histórico Cultural de Vigotski está vinculada ao estudo “Os Sentidos de Escrita Atribuídos por Crianças Pré-Escolares”, desenvolvida no âmbito do Mestrado Acadêmico em Educação da Universidade Federal do Oeste do Pará - UFOPA. A metodologia consta de observações da prática docente e realização de entrevistas semiestruturadas com duas professoras de pré-escola, sendo uma da rede pública e outra da rede particular de ensino do município de Santarém, PA. Trata-se de uma pesquisa qualitativa com o objetivo de analisar as concepções das professoras da educação infantil acerca da leitura e escrita na pré-escola. A análise do trabalho permitiu observar o contraste quanto aos procedimentos metodológicos desenvolvidos no âmbito da leitura e escrita. Os resultados obtidos demostram que, ainda que haja diferenças significativas quanto ao proceder metodológico das duas professoras para a vivência das crianças com a cultura escrita, ambas se assemelham quando trazem a escolarização precoce para a rotina de atividades, promovendo um regresso quanto às conquistas advindas de estudos no que concerne às práticas de leitura e escrita na educação infantil. A formação das docentes implica diretamente em suas práticas, sendo norteadora para o seu planejamento, mediação e concepção de ensino.", "k": ["Leitura e escrita", "Pré-escola", "Professor"]}, "Os papéis": {"r": "O texto apresenta as várias denominações e funções designadas à professora da primeira etapa da Educação Básica. Evidencia que designações como: pajem, monitora, jardineira, mestra, tia, entre outras estão, intrinsecamente, ligadas aos objetivos da Educação Infantil em determinados momentos históricos. Apresenta ainda, a criança como sujeito de direitos demonstrando a pretensão de melhoria na qualidade dos serviços oferecidos às crianças pequenas, porém é necessário o comprometimento com a qualidade na formação e tratamento de suas professoras, pois assim será possível contribuir também para a promoção de práticas educativas que permitam as crianças adquirirem elementos que lhes possibilitem participar ativamente da sociedade na qual estão inseridas, que, apesar de sua complexidade ainda pode e deve ser justa.", "k": []}, "Infância, criança": {"r": "Essa pesquisa tem como objetivo identificar as representações sociais de professoras de creches e pré-escolas, públicas e particulares, sobre a infância, a criança, a Educação Infantil e o papel do professor. A base teórico-metodológica apoia-se na Teoria das Representações Sociais e na Teoria Sociointeracionista de Desenvolvimento e Aprendizagem Humana. Foram realizadas entrevistas com oito professoras e a análise do material coletado mostrou que os elementos presentes nas representações sociais de todas as docentes induzem à ideia de uma infância única, quando a criança é tida como alguém passivo ante as pressões do meio. A representação mais forte sobre os objetivos da Educação Infantil é preparar a criança para o ingresso no Ensino Fundamental. Ensinar conteúdos ditos escolares às crianças faz parte da representação das docentes sobre o seu papel. A marca do senso comum nas representações sociais das professoras indica que a formação profissional, aparentemente, não colaborou de forma significativa para o questionamento de suas representações, o que gera a necessidade da criação de espaços de formação que possibilitem a reflexão sobre essas representações.", "k": ["Educação Infantil", "Representações Sociais", "Professoras"]}, "O perfil": {"r": "Este trabalho teve como objetivo apresentar e discutir o perfil dos professores de Educação Infantil da rede pública municipal de Santarém-Pa. A metodologia constou da aplicação de questionários com 50 professores distribuídos em unidades que atendem crianças de zero a cinco anos no município, enfocando os seguintes aspectos: sexo, formação inicial (nível de escolaridade, instituição formadora e disciplinas específicas cursadas), tempo de trabalho na área, a combinação ou não de turnos de trabalho, bem como a participação em cursos de formação continuada (especialização e/ou cursos oferecidos pela Secretaria de Educação). A análise dos dados revelou, dentre outras coisas, que dos 50 profissionais que responderam ao questionário: 98% são mulheres; 62% cursaram apenas o nível médio na modalidade normal; 34% têm graduação em nível superior e 18% têm jornada dupla de trabalho. Estes resultados apontam para necessidades urgentes de: reformulação curricular dos cursos de formação de professores da educação infantil; valorização salarial da categoria no sentido de viabilizar também o seu investimento em formação; presença masculina atuando junto às crianças.", "k": ["Perfil", "Professores", "Educação infantil"]}, "Mal-estar": {"r": "O presente estudo tem como objetivo investigar alguns referenciais que apontam as ocorrências do mal-estar docente, uma vivência há muito tempo recorrente, que somente nos últimos anos iniciaram se os estudos e atenção voltados para este tema. Este trabalho pauta-se em uma pesquisa bibliográfica, por meio de referenciais teóricos, que abordam o tema, bem como conceitos, fatores que contribuem e as atitudes dos professores diante desse mal-estar. A expressão mal-estar docente, embora exista há vários anos, do ponto de vista epistemológico, nunca foi vista como objeto de estudo pela ciência. Somente nas últimas décadas, alguns pesquisadores dedicaram seus estudos a esta abordagem. Atualmente, percebe-se que alguns autores estão preocupados em centralizar e explicar as bases de estudo sobre este assunto. De acordo com Esteve (1999), a expressão mal-estar docente é empregada para descrever os efeitos permanentes, de caráter negativo, que afetam a personalidade do professor, resultantes das condições psicológicas e sociais em que exercem a docência, no contexto de mudanças sociais aceleradas, no que tange à educação.", "k": ["Mal-estar", "Professor", "Desassossego"]}, "'Eu caçador": {"r": "A Educação Infantil vem passando por um longo decurso em queprocura definir seu lugar e sua função atual na sociedade. A Lei de Diretrizese Bases da Educação- LDB (BRASIL, 1996) é categórica ao assinalar,em seu artigo 29, a finalidade da Educação Infantil como sendo “[...] o desenvolvimentointegral da criança até seis anos3 de idade, em seus aspectosfísico, psicológico, intelectual e social, complementando a ação da famíliae da comunidade”.", "k": []}, "Educação Infantil: história": {"r": "Considerando que o exercício analítico histórico é essencial na compreensão e superação das barreiras que travam o desenvolvimento das políticas públicas voltadas à melhoria da Educação Infantil em nosso país, propomo-nos, neste artigo, apresentar alguns elementos históricos sobre as origens distintas das creches e pré-escolas, discutir os papéis assumidos pelos professores de Educação Infantil ao longo dos séculos e, por fim, identificar quais são os desafios a serem enfrentados na formação docente nos dias atuais. Defendemos que a melhoria na qualidade dos serviços de educação oferecidos às crianças pequenas depende do comprometimento com uma formação de qualidade de seus professores, mas também de uma ampla conscientização da sociedade sobre a importância de o Estado brasileiro priorizar a educação, especialmente a infantil, em sua política orçamentária.", "k": ["Educação Infantil", "Docência", "Formação"]}, "Infâncias": {"r": "Este artigo é parte de uma pesquisa realizada com crianças da educação infantil de uma comunidade ribeirinha da Amazônia paraense. Discute, a partir da Teoria Histórico-Cultural (THC) de Vigotski, a forma como a organização do meio social educativo pode interferir na brincadeira de faz de conta nos espaços coletivos de educação na infância, reconhecendo a importância do meio e das relações nele estabelecidas como fatores de constituição e desenvolvimento humano. Participaram da pesquisa treze crianças entre três e quatro anos de idade. As crianças foram observadas brincando em suas casas e na escola. Foram analisados os temas, os objetos e as peculiaridades das brincadeiras. Os resultados apontam que brincar de subir em árvores, construir brinquedos com folhas, sementes e galhos de árvores, tomar banho no rio, brincar de pescar, andar de canoa etc., constituem-se como espaços de relação social e de desenvolvimento, sendo peculiares ao brincar das crianças ribeirinhas. Contudo, a escola tem utilizado um currículo “urbanocêntrico” e o brincar não tem ocupado lugar de destaque no meio social educativo organizado pela professora. Na rotina das crianças, a brincadeira acontece em momentos isolados e é tida pela docente como passatempo e dispêndio de energia. Conclui-se que, se a escola da infância tem como objetivo interferir de modo positivo no desenvolvimento social da personalidade consciente das crianças, faz-se necessário organizar o meio social educativo de modo a não apenas possibilitar o brincar, mas acima de tudo, impulsioná-lo. Assim, o brincar passa a ser princípio norteador das práticas pedagógicas dos professores.", "k": ["Meio social educativo", "Brincadeira", "Educação Infantil", "Crianças ribeirinhas da Amazônia", "Teoria Histórico-Cultural"]}};
+const art=P['Artigos'].map(x=>{const o=semAno(x),k=Object.keys(OA).find(k=>x[0].startsWith(k)),d=OA[k]||[DOI[x[0]]||'','',null,null];
+const i=o.r.indexOf('. ');return{t:o.t,a:o.a,quem:d[3]?d[3].join(', '):o.r.slice(0,i),onde:o.r.slice(i+2),doi:d[0],pdf:d[1],cit:d[2]}});
+art.forEach((o,i)=>{const t=P['Artigos'][i][0],k=Object.keys(EXTRA).find(k=>t.startsWith(k));Object.assign(o,EXTRA[k]||{})});
+art.push({...EXTRA['Infâncias'],t:NOVO[0],a:2024,quem:NOVO[1].split('. ')[0],onde:'Amazônida',doi:NOVO[2],pdf:NOVO[3],cit:NOVO[4]});
+const simples=([t,r])=>{const o=semAno([t,r]);return{t:o.t,a:o.a,quem:o.r}};
+const tese=([n,a,au,t,id])=>({t,a,quem:au,url:id?R+id:''});
+const obras={art,cap:P['Capítulos desde 2020'].map(simples),tes:T.filter(x=>x[0]==='d').map(tese),dis:T.filter(x=>x[0]!=='d').map(tese)};
+let aba='art';
+const chave=o=>sem([o.t,o.quem,o.onde,o.a,(o.k||[]).join(' '),o.r||''].join(' '));
+const PALETA=['#1d7f38','#c4470c','#043eb8','#d4212b','#6b2fa0','#00707a','#a3155c','#1c234c','#7a5200'],REV=[...new Set(art.map(o=>o.onde))].sort(),corDe=n=>PALETA[REV.indexOf(n)%PALETA.length];
+function marcar(no,txt,termos){const base=[...txt].map(c=>sem(c)||' ').join('');const m=new Array(txt.length).fill(false);
+termos.forEach(q=>{for(let i=base.indexOf(q);i>=0;i=base.indexOf(q,i+1))m.fill(true,i,i+q.length)});
+for(let i=0;i<txt.length;){let j=i;while(j<txt.length&&m[j]===m[i])j++;const s=txt.slice(i,j);no.append(m[i]?el('mark',s):s);i=j}}
+const botao=(txt,url)=>{const a=el('a',txt);a.href=url;a.target='_blank';a.rel='noopener';return a};
+function desenha(){const termos=sem($('#q').value.trim()).split(/\s+/).filter(Boolean),ano=$('#fAno').value,ordem=$('#fOrdem').value;
+const passa=o=>termos.every(q=>chave(o).includes(q))&&(!ano||String(o.a)===ano);
+$('#abas').querySelectorAll('button').forEach(b=>b.querySelector('small').textContent=obras[b.dataset.v].filter(passa).length);
+const v=obras[aba].filter(passa).sort((x,y)=>ordem==='cit'?(y.cit||0)-(x.cit||0):ordem==='az'?x.t.localeCompare(y.t,'pt'):ordem==='antigo'?(x.a||9999)-(y.a||9999):(y.a||9999)-(x.a||9999));
+const L=$('#lista');L.replaceChildren();$('#conta').textContent=v.length+(v.length===1?' resultado':' resultados');
+$('#limpar').hidden=!termos.length&&!ano;
+if(!v.length){L.append(el('li','Nada encontrado aqui. Tente outra palavra ou olhe as outras abas.','nada'));return}
+v.forEach(o=>{if(aba==='art'){L.append(cartao(o,termos));return}
+const li=el('li','','reg'),corpo=el('div'),h=el('h4'),p=el('p'),acoes=el('div','','acoes-reg');marcar(h,o.t,termos);marcar(p,o.quem,termos);
+if(o.url)acoes.append(botao('Ver no repositório',o.url));corpo.append(h,p,acoes);li.append(figura('fig',L.children.length),el('b',o.a?String(o.a):'Em curso'),corpo);L.append(li)})}
+const FIGURAS=['v','r','m','l'];
+function figura(cls,i){const f=el('img','',cls);f.src=FIGURAS[i%4]+'-b.png';f.alt='';return f}
+function cartao(o,termos){const li=el('li','','art'),ano=el('div','','selo'),c=el('div','','miolo');li.style.setProperty('--c',corDe(o.onde));
+const i=art.indexOf(o);ano.append(el('b',String(o.a)),figura('mini',i));li.append(figura('fig',i));
+const clicavel=(txt,cls)=>{const b=el('button','',cls);b.type='button';b.title='Ver tudo com '+txt;marcar(b,txt,termos);b.onclick=()=>{$('#q').value=txt;desenha();$('#acervo').scrollIntoView()};return b};
+const h=el('h4');marcar(h,o.t,termos);
+const autores=el('div','','autores');o.quem.split(/, | e /).forEach(n=>autores.append(clicavel(n,'autor')));
+c.append(clicavel(o.onde,'revista'),h,autores);
+if(o.k&&o.k.length){const k=el('div','','chaves');k.setAttribute('aria-label','Palavras-chave');o.k.forEach(x=>k.append(clicavel(x,'chave')));c.append(k)}
+const pe=el('div','','pe'),ler=o.pdf||(o.doi?'https://doi.org/'+o.doi:'');
+if(o.r){const bt=el('button','Ver resumo','abrir'),r=el('p','','resumo');marcar(r,o.r,termos);r.hidden=true;bt.type='button';bt.setAttribute('aria-expanded','false');
+bt.onclick=()=>{r.hidden=!r.hidden;li.classList.toggle('aberto',!r.hidden);bt.textContent=r.hidden?'Ver resumo':'Fechar resumo';bt.setAttribute('aria-expanded',String(!r.hidden))};pe.append(bt);if(ler)pe.append(botao('Ler o texto',ler));c.append(pe,r)}
+else{if(ler)pe.append(botao('Ler o texto',ler));c.append(pe)}
+li.append(ano,c);return li}
+function anos(){const s=$('#fAno');s.replaceChildren(new Option('Todos os anos',''));[...new Set(obras[aba].map(o=>o.a).filter(Boolean))].sort((a,b)=>b-a).forEach(a=>s.add(new Option(a,a)));
+$('#fonte').hidden=aba!=='art'}
+botoes($('#abas'),[['art','Artigos'],['cap','Capítulos'],['tes','Teses'],['dis','Dissertações']],v=>{aba=v;anos();desenha()});
+$('#abas').querySelectorAll('button').forEach(b=>b.append(el('small')));
+$('#q').oninput=desenha;$('#fAno').onchange=$('#fOrdem').onchange=desenha;$('#limpar').onclick=()=>{$('#q').value='';$('#fAno').value='';desenha()};anos();desenha();
+
+
+
+
+const links=[...document.querySelectorAll('nav a')];
+function marca(){let id='';document.querySelectorAll('main>section').forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.35)id=s.id});
+if(innerHeight+scrollY>=document.body.scrollHeight-4)id='contato';
+links.forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}
+addEventListener('scroll',marca,{passive:true});marca();
+</script>
+<style>@font-face{font-family:Shan;font-weight:600;font-display:swap;src:url(shantell-sans-latin-600-normal.woff2)}@font-face{font-family:Shan;font-weight:700;font-display:swap;src:url(shantell-sans-latin-700-normal.woff2)}@font-face{font-family:Fig;font-weight:400;font-display:swap;src:url(figtree-latin-400-normal.woff2)}@font-face{font-family:Fig;font-weight:500;font-display:swap;src:url(figtree-latin-500-normal.woff2)}@font-face{font-family:Fig;font-weight:600;font-display:swap;src:url(figtree-latin-600-normal.woff2)}
+body,body button,body input,body h4,.abas small{font-family:Fig,sans-serif!important}
+body h1,body h2,body h3,body h4.x,body .nucleo b,body .abas button,body nav a,body .seixos span,body .acoes li::before,body .mail{font-family:Shan,sans-serif!important}
+body h1,body .tela h2{font-weight:700!important;letter-spacing:0}
+body .tela h2{font-size:clamp(2.8rem,7vw,4.6rem)}
+nav a{font-weight:600;font-size:1.08rem;color:var(--c);border-bottom-width:4px}
+header>a img{width:110px}
+#inicio{width:auto;max-width:none;margin:0;background:#043eb8;color:#fff;padding:40px max(24px,calc(50% - 560px)) 110px}
+.heroi{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center;min-height:min(62vh,560px)}
+#inicio h1{text-align:left;margin:0 0 22px;font-size:clamp(2.3rem,4.3vw,3.7rem);max-width:none}
+#inicio .quem{text-align:left;color:#fff;font-size:1.15rem;max-width:30ch}
+.nada{width:100%;animation:nada 6s ease-in-out infinite}
+@keyframes nada{0%,100%{transform:translateY(8px) rotate(-1.5deg)}50%{transform:translateY(-12px) rotate(1.5deg)}}
+.tela{position:relative;padding:80px max(20px,calc(50% - 430px)) 110px}
+.tela::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:46px;margin-bottom:-1px;background:var(--fundo,#fff);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 40' preserveAspectRatio='none'%3E%3Cpath d='M0 22C40 0 80 0 120 22S200 44 240 22V40H0Z'/%3E%3C/svg%3E") 0 0/340px 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 40' preserveAspectRatio='none'%3E%3Cpath d='M0 22C40 0 80 0 120 22S200 44 240 22V40H0Z'/%3E%3C/svg%3E") 0 0/340px 100% repeat-x;animation:corre 14s linear infinite}
+@keyframes corre{to{-webkit-mask-position:340px 0;mask-position:340px 0}}
+#pesquisa,#acervo{--fundo:#fff}#pessoas{--fundo:#d4212b}#acoes{--fundo:#c4470c}#contato{--fundo:#043eb8}
+#pessoas,#acoes,#contato{background:var(--fundo);color:#fff}
+#pessoas h2,#acoes h2,#contato h2,#contato a{color:#fff!important}
+.seixos{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.seixos li{background:var(--c);color:#fff;display:flex;align-items:center;gap:22px;min-height:190px;padding:28px 34px;border-radius:58% 42% 46% 54%/48% 56% 44% 52%;transition:border-radius .5s,transform .3s}
+.seixos li:nth-child(even){border-radius:42% 58% 54% 46%/56% 44% 56% 44%}
+.seixos li:hover{border-radius:36% 40% 38% 42%/40% 38% 42% 36%;transform:rotate(-1.5deg)}
+.seixos img{height:100px;width:64px;object-fit:contain;flex:none}
+.seixos span{font-weight:600;font-size:1.35rem;line-height:1.25}
+.nucleo li,#pessoas .abas{border-color:#ffffff55!important}
+#pessoas .nucleo b{font-size:1.6rem}
+#pessoas .abas button{color:#ffffffc0}#pessoas .abas button[aria-pressed="true"]{color:#fff}
+.acoes li{border-color:#ffffff55!important}.acoes li::before{color:#fff}
+.busca{border:3px solid #043eb8!important}
+#acervo h2{color:#043eb8}
+.abas button{border-bottom-width:5px!important}
+.abas button[aria-pressed="true"]{color:#043eb8}
+.mais{background:#043eb8;color:#fff;border:0;font-weight:600}
+#contato{padding-bottom:80px}
+#contato .peixe{width:min(300px,70%);margin-bottom:24px;animation:nada 6s ease-in-out infinite}
+@media(max-width:760px){header>a img{width:84px}nav a{font-size:.95rem}.heroi{grid-template-columns:1fr;text-align:center}.heroi .nada{order:-1}#inicio h1,#inicio .quem{text-align:center;margin-inline:auto}.seixos{grid-template-columns:1fr}.seixos li{min-height:160px}}
+@media(prefers-reduced-motion:reduce){.nada,.peixe,.tela::before{animation:none!important}}
+</style>
+<style>
+#acervo .busca{border-radius:40px;min-height:62px}
+#acervo .abas{border:0;gap:10px;margin:22px 0 34px}
+#acervo .abas button{--t:#1d7f38;border:2px solid var(--t)!important;border-radius:40px;padding:9px 20px;color:var(--t);transition:background .25s,color .25s,transform .25s}
+#acervo .abas button:nth-child(2){--t:#d4212b}#acervo .abas button:nth-child(3){--t:#c4470c}#acervo .abas button:nth-child(4){--t:#043eb8}
+#acervo .abas button:hover{transform:translateY(-3px) rotate(-1.5deg)}
+#acervo .abas button[aria-pressed="true"]{background:var(--t);color:#fff}
+#acervo .ano{display:block;border:0;padding:0;margin-bottom:26px}
+#acervo .ano h3{font-size:2.2rem;margin:0 0 10px 6px}
+#acervo .obra{position:relative;overflow:hidden;isolation:isolate;padding:20px 96px 20px 34px;margin-bottom:12px;border-radius:34px 18px 34px 18px;background:color-mix(in srgb,var(--c) 9%,#fff);transition:transform .35s cubic-bezier(.3,1.6,.5,1),border-radius .35s}
+.obra::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c);clip-path:circle(0 at 0 50%);transition:clip-path .55s ease}
+.obra h4,.obra p{transition:color .3s}
+#acervo .obra p{margin-top:4px}
+.obra h4 a{text-decoration:none!important}
+.abre h4 a::after{content:"";position:absolute;inset:0}
+.obra .fig{position:absolute;right:22px;bottom:-90px;width:54px;height:76px;object-fit:contain;opacity:0;transition:bottom .45s cubic-bezier(.3,1.7,.5,1),opacity .2s}
+.abre::after{content:"";position:absolute;left:14px;top:26px;width:9px;height:9px;border-radius:50%;background:var(--c);transition:background .3s}
+.obra:hover,.obra:focus-within{transform:translateX(10px);border-radius:18px 34px 18px 34px}
+.obra:hover::before,.obra:focus-within::before{clip-path:circle(150% at 0 50%)}
+.obra:hover h4,.obra:hover p,.obra:hover a,.obra:focus-within h4,.obra:focus-within p,.obra:focus-within a{color:#fff}
+.obra:hover::after,.obra:focus-within::after{background:#fff}
+.obra:hover .fig,.obra:focus-within .fig{bottom:8px;opacity:1;animation:acena .9s ease-in-out .4s 2}
+@keyframes acena{50%{transform:rotate(9deg)}}
+@media(max-width:600px){#acervo .obra{padding:18px 20px 18px 32px}.obra .fig{display:none}.obra:hover,.obra:focus-within{transform:none}}
+@media(prefers-reduced-motion:reduce){.obra,.obra *,.obra::before,#acervo .abas button{transition:none!important;animation:none!important}}
+</style>
+<style>
+#livros{--fundo:#fff}#livros h2{color:#1d7f38}
+#livros.tela{padding-inline:max(20px,calc(50% - 520px))}
+.estante{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:48px 34px}
+.estante li{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.capa{display:flex;flex-direction:column;justify-content:space-between;width:100%;aspect-ratio:16/23;padding:22px 18px;background:var(--c);color:#fff;text-decoration:none;border-radius:6px 16px 16px 6px;box-shadow:inset 9px 0 0 #00000026;overflow:hidden;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.capa b{font:700 1.3rem/1.2 Shan,sans-serif}.capa i{font-style:normal;font-size:.9rem}
+.capa img{width:100%;height:100%;object-fit:cover}
+.capa:has(img){padding:0}
+.estante li:hover .capa{transform:translateY(-10px) rotate(-2.5deg)}
+.estante strong{font:700 1.5rem Shan,sans-serif;color:var(--c);margin-top:12px}
+.estante h3{font:600 1.02rem/1.35 Fig,sans-serif!important}
+.estante p{font-size:.92rem;color:#565b78}
+.ver{margin-top:6px;padding:7px 18px;border:2px solid var(--c);border-radius:30px;color:var(--c);text-decoration:none;font-weight:600}
+.ver:hover{background:var(--c);color:#fff}
+@media(max-width:520px){.estante{grid-template-columns:1fr 1fr;gap:36px 18px}.capa{padding:14px 12px}.capa b{font-size:.98rem}}
+@media(prefers-reduced-motion:reduce){.capa{transition:none}}
+</style><script>
+/* para pôr uma capa real: salve o arquivo ao lado da página e escreva o nome dele em CAPAS */
+const CAPAS={conhecimento:'capa-conhecimento.jpg',teoria:'capa-teoria.jpg',desafios:'capa-desafios.jpg'};
+[["Conhecimento e formação na educação escolar (Educação na Amazônia, v. 2)", "Britto e Costa (orgs.)", "CRV", 2021, "978-65-251-0331-0", "https://loja.editoracrv.com.br/produtos/conhecimento-e-formacao-na-educacao-escolar-educacao-na-amazonia-colecao-educacao-na-amazonia-volume-2-hn20b/", "#043eb8", "conhecimento"], ["Teoria histórico-cultural na Educação Infantil: conversando com professoras e professores", "Costa e Mello (orgs.)", "CRV", 2017, "978-85-444-1731-7", "https://loja.editoracrv.com.br/produtos/teoria-historico-cultural-na-educacao-infantilconversando-com-professoras-e-professores/", "#d4212b", "teoria"], ["Desafios para a docência na Educação Infantil no século XXI", "Costa e Brasileiro (orgs.)", "CRV", 2017, "978-85-444-1726-3", "https://loja.editoracrv.com.br/produtos/desafios-para-a-docencia-na-educacao-infantil-no-seculo-xxi-tspcs/", "#1d7f38", "desafios"], ["Ensaios e relatos em Educação Infantil", "Costa (org.)", "CRV", 2017, "", "https://doi.org/10.24824/978854441570.2", "#c4470c", "ensaios"], ["A Educação Infantil no centro do debate", "Colares e Costa (orgs.)", "CRV", 2016, "978-85-444-1460-6", "https://loja.editoracrv.com.br/produtos/a-educacao-infantil-no-centro-do-debate-do-direito-adquirido-as-praticas-cotidianas-desenvolvidas-nas-creches-e-pre-esc", "#1c234c", "debate"], ["Educação Integral: concepções e práticas", "Costa e Colares (orgs.)", "CRV", 2016, "978-85-444-1111-7", "https://www.editoracrv.com.br/produtos/detalhes/31865-detalhes", "#043eb8", "integral"], ["Orientações Curriculares para a Educação Infantil", "Costa, Leitão, Oliveira e Andrade", "SEDUC, Ceará", 2011, "", "https://fep.if.usp.br/~profis/arquivo/docs_curriculares/CE/Ceara_Orientacoes_Curriculares_para_a_Educacao_Infantil.pdf", "#d4212b", "orientacoes"]].forEach(([t,quem,ed,ano,isbn,url,cor,k])=>{const li=document.createElement('li');li.style.setProperty('--c',cor);
+const e=(tag,txt,cls)=>{const x=document.createElement(tag);if(txt)x.textContent=txt;if(cls)x.className=cls;return x};
+const capa=e(url?'a':'div','','capa');if(url){capa.href=url;capa.target='_blank';capa.rel='noopener';capa.setAttribute('aria-label','Abrir a página de '+t)}
+if(CAPAS[k]){const i=e('img');i.src=CAPAS[k];i.alt='Capa de '+t;capa.append(i)}else capa.append(e('b',t),e('i',ed));
+li.append(capa,e('strong',String(ano)),e('h3',t),e('p',quem+'. '+ed+(isbn?'. ISBN '+isbn:'')));
+if(url){const a=e('a',url.endsWith('.pdf')?'Ler o PDF':'Ver na editora','ver');a.href=url;a.target='_blank';a.rel='noopener';li.append(a)}
+document.getElementById('estante').append(li)});
+</script>
+<style>
+#contato .contato-grade{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;max-width:1040px;margin:36px auto 0;padding:0 20px;text-align:left}
+.mapa>svg{width:100%;height:auto;border-radius:26px;display:block;margin-bottom:16px}
+.mapa .chao{fill:#fff}.mapa .rio{fill:#bfe0fb}
+.mapa .rua,.mapa .rondon{fill:none;stroke:#c9cde0;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.mapa .rondon{stroke:#f4a321;stroke-width:5}
+.mapa .campus{fill:#d4212b55}
+.mapa .ponto{fill:#d4212b;stroke:#fff;stroke-width:2}
+.mapa .onda{fill:none;stroke:#d4212b;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:onda 2.2s ease-out infinite}
+@keyframes onda{to{transform:scale(3);opacity:0}}
+@media(prefers-reduced-motion:reduce){.mapa .onda{animation:none}}
+.mapa text{fill:#565b78;font:600 9px Fig,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:2.5px}
+.mapa .nrio{fill:#043eb8;font:700 14px Shan,sans-serif;stroke:none}
+.mapa .placa{fill:#d4212b}.mapa .aqui{fill:#fff;stroke:none;font:700 9.5px Shan,sans-serif}
+.mapa figcaption{color:#fff;line-height:1.7}
+#contato .mapa .rota{display:inline-flex;align-items:center;gap:7px;margin:12px 0 0;padding:8px 18px 8px 14px;background:#fff;color:#043eb8!important;border-radius:30px;font-weight:600;text-decoration:none;width:max-content}
+#contato .mapa .rota{display:flex;color:#043eb8!important}
+.rota svg{width:20px;height:20px;fill:#d4212b}
+.mapa small{display:block;margin-top:10px;opacity:.8}
+.caixa{display:grid;gap:14px;background:#fff;color:#1c234c;padding:28px;border-radius:26px}
+.caixa label{display:grid;gap:5px;font-weight:600}
+.caixa input,.caixa textarea{font:400 1rem Fig,sans-serif;padding:11px 13px;border:2px solid #dfe2ee;border-radius:12px;color:inherit;width:100%}
+.caixa :focus-visible{outline:3px solid #043eb8;outline-offset:1px}
+.caixa button{justify-self:start;font:700 1.05rem Shan,sans-serif;background:#d4212b;color:#fff;border:0;border-radius:30px;padding:12px 28px;cursor:pointer}
+#contato .caixa p{font-size:.9rem;color:#565b78;margin:0}
+#contato .caixa p a{color:#043eb8!important}
+@media(max-width:760px){#contato .contato-grade{grid-template-columns:1fr}}
+#marcas{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px 46px;padding:8px 0}
+#marcas a{display:flex;align-items:center;min-height:56px;color:#1c234c;text-decoration:none;font:700 1.15rem Shan,sans-serif}
+#marcas img{height:56px;width:auto;max-width:180px;object-fit:contain}
+</style>
+<script>
+/* logo de cada instituição: salve o arquivo ao lado da página e escreva o nome em "arq" */
+[{nome:'GEPEI',url:'#inicio',arq:'marca.png'},
+{nome:'UFOPA',url:'https://www.ufopa.edu.br/',arq:'logo-ufopa.png',alto:84},
+{nome:'ICED',url:'https://iced.ufopa.edu.br/',arq:'logo-iced.png',alto:64},
+{nome:'Diretório dos Grupos de Pesquisa no Brasil, CNPq',url:'http://dgp.cnpq.br/dgp/espelhogrupo/2631033371646254',arq:'logo-dgp.png'},
+{nome:'Currículo Lattes da coordenadora',url:'http://lattes.cnpq.br/4985156340614183',arq:'logo-lattes.png',alto:44}].forEach(m=>{const li=document.createElement('li'),a=document.createElement('a');a.href=m.url;if(m.url[0]!=='#'){a.target='_blank';a.rel='noopener'}
+if(m.arq){const i=document.createElement('img');i.src=m.arq;i.alt=m.nome;a.title=m.nome;if(m.alto)i.style.height=m.alto+'px';a.append(i)}else a.textContent=m.nome;li.append(a);document.getElementById('marcas').append(li)});
+document.getElementById('fale').addEventListener('submit',async e=>{e.preventDefault();const f=e.target.elements,av=document.getElementById('aviso'),bt=e.target.querySelector('button');
+bt.disabled=true;av.textContent='Enviando…';
+try{const r=await fetch('https://formsubmit.co/ajax/gepei2015@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:f.nome.value,email:f.email.value,message:f.msg.value,_subject:'Contato pelo site do GEPEI'})});
+const j=await r.json();if(!r.ok||String(j.success)!=='true')throw 0;av.textContent='Mensagem enviada. Obrigado!';e.target.reset()}
+catch(x){const corpo=f.msg.value+'\n\n'+f.nome.value+'\n'+f.email.value;
+location.href='mailto:gepei2015@gmail.com?subject='+encodeURIComponent('Contato pelo site do GEPEI: '+f.nome.value)+'&body='+encodeURIComponent(corpo);
+av.textContent='Não foi possível enviar por aqui. Se o seu e-mail não abrir, escreva para gepei2015@gmail.com.'}
+bt.disabled=false});
+</script>
+<style>
+#acervo.tela{padding-inline:max(20px,calc(50% - 460px))}
+.filtros{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 6px}
+#conta{margin-right:auto;font-weight:600}
+.filtros select,#limpar{font:500 .95rem Fig,sans-serif;color:#1c234c;background:#fff;border:2px solid #dfe2ee;border-radius:30px;padding:8px 14px;cursor:pointer}
+#lista{list-style:none}
+.reg{display:grid;grid-template-columns:84px 1fr;gap:6px 18px;padding:18px 14px;border-bottom:1px solid #eef0f6;border-radius:16px;--c:#1d7f38;transition:background .25s}
+.reg:nth-child(5n+2){--c:#d4212b}.reg:nth-child(5n+3){--c:#043eb8}.reg:nth-child(5n+4){--c:#c4470c}.reg:nth-child(5n){--c:#1c234c}
+.reg:hover{background:color-mix(in srgb,var(--c) 9%,#fff)}
+.reg>b{align-self:center;text-align:center;font:700 1.3rem/1.3 Shan,sans-serif;color:var(--c)}
+.reg h4{color:#1c234c;font:600 1.08rem/1.35 Fig,sans-serif!important;margin:0 0 4px}
+.reg p{font-size:.95rem;color:#1c234c;margin:0}
+.reg h4{text-align:justify;hyphens:auto}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px!important}
+.tag{font:500 .84rem Fig,sans-serif;color:#1c234c;background:#eef0f7;border:0;border-radius:30px;padding:4px 12px;cursor:pointer;text-align:left}
+.tag.revista{background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);font-weight:600}
+.tag:hover{box-shadow:inset 0 0 0 2px var(--c)}
+.art{display:grid;grid-template-columns:118px 1fr;margin:18px 0;border:2px solid color-mix(in srgb,var(--c) 28%,#fff);border-radius:22px;overflow:hidden;background:#fff}
+.selo{display:grid;place-items:center;align-content:center;background:var(--c);color:#fff;padding:12px}
+.selo b{font:700 2rem/1 Shan,sans-serif}
+.miolo{padding:20px 24px;color:#1c234c;min-width:0}
+.art button{font-family:Fig,sans-serif;cursor:pointer;border:0;text-align:left}
+.art .revista{font:700 1.1rem Shan,sans-serif;color:var(--c);background:none;padding:0;margin-bottom:8px}
+.art h4{font:600 1.14rem/1.4 Fig,sans-serif!important;text-align:justify;hyphens:auto;margin:0 0 10px}
+.autores{display:flex;flex-wrap:wrap;gap:2px 0}
+.autor{background:none;padding:0;color:#1c234c;font-weight:600;font-size:.95rem}
+.autor:not(:last-child)::after{content:"\00b7";margin:0 9px;color:var(--c)}
+.autor:hover,.art .revista:hover{text-decoration:underline}
+.chaves{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chave{font-size:.84rem;font-weight:500;color:#1c234c;background:color-mix(in srgb,var(--c) 12%,#fff);border-radius:30px;padding:4px 12px}
+.chave:hover{box-shadow:inset 0 0 0 2px var(--c)}
+.pe{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.pe:empty{display:none}
+.pe a,.art .abrir{font:600 .9rem Fig,sans-serif;padding:7px 18px;border:2px solid var(--c);border-radius:30px;text-decoration:none}
+.pe a{background:var(--c);color:#fff}
+.art .abrir{background:#fff;color:var(--c)}
+.resumo{margin:14px 0 0;line-height:1.65;font-size:.96rem;text-align:justify;hyphens:auto}
+.art mark{background:#ffe27a;color:#1c234c;border-radius:3px}
+@media(max-width:560px){.art{grid-template-columns:1fr}.selo{padding:8px}.selo b{font-size:1.5rem}.miolo{padding:16px}}
+.art,.reg{position:relative;isolation:isolate;overflow:hidden;transition:transform .35s cubic-bezier(.3,1.6,.5,1),border-radius .35s,border-color .3s}
+.art{border-radius:34px 18px 34px 18px}
+.art::before,.reg::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c);clip-path:circle(0 at 0 50%);transition:clip-path .6s ease}
+.art .miolo *,.reg h4,.reg p{transition:color .3s,background-color .3s,border-color .3s}
+.art .fig,.reg .fig{position:absolute;right:24px;bottom:-130px;width:66px;height:96px;object-fit:contain;object-position:bottom;opacity:0;pointer-events:none;transition:bottom .5s cubic-bezier(.3,1.7,.5,1),opacity .2s}
+.mini{display:none}
+@media(hover:hover) and (min-width:561px){
+.miolo{padding-right:108px}
+.reg{padding-right:108px}
+.art:not(.aberto):hover,.art:not(.aberto):has(:focus-visible),.reg:hover,.reg:has(:focus-visible){transform:translateX(10px);border-radius:18px 34px 18px 34px;border-color:var(--c)}
+.art:not(.aberto):hover::before,.art:not(.aberto):has(:focus-visible)::before,.reg:hover::before,.reg:has(:focus-visible)::before{clip-path:circle(150% at 0 50%)}
+.art:not(.aberto):hover .miolo :is(h4,.revista,.autor),.art:not(.aberto):has(:focus-visible) .miolo :is(h4,.revista,.autor),.reg:hover :is(h4,p,b),.reg:has(:focus-visible) :is(h4,p,b){color:#fff}
+.art:not(.aberto):hover .autor::after,.art:not(.aberto):has(:focus-visible) .autor::after{color:#fff}
+.art:not(.aberto):hover .chave,.art:not(.aberto):has(:focus-visible) .chave{background:#fff;color:#1c234c}
+.art:not(.aberto):hover .pe a,.art:not(.aberto):has(:focus-visible) .pe a{background:#fff;color:var(--c);border-color:#fff}
+.art:not(.aberto):hover .abrir,.art:not(.aberto):has(:focus-visible) .abrir{background:transparent;color:#fff;border-color:#fff}
+.art:hover .fig,.art:has(:focus-visible) .fig,.reg:hover .fig,.reg:has(:focus-visible) .fig{bottom:12px;opacity:1;animation:acena .9s ease-in-out .4s 2}
+.art.aberto .fig{display:none}
+.reg:hover .acoes-reg a,.reg:has(:focus-visible) .acoes-reg a{background:#fff;color:var(--c);border-color:#fff}
+}
+@media(hover:none),(max-width:560px){.art .fig,.reg .fig{display:none}.mini{display:block;width:46px;height:64px;object-fit:contain;margin-top:10px}}
+@media(max-width:560px){.selo{display:flex;align-items:center;justify-content:center;gap:12px}.mini{width:26px;height:36px;margin:0}}
+@keyframes acena{50%{transform:rotate(9deg)}}
+@media(prefers-reduced-motion:reduce){.art,.reg,.art *,.reg *,.art::before,.reg::before{transition:none!important;animation:none!important}}
+.reg mark{background:#ffe27a;color:inherit;border-radius:3px}
+.acoes-reg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.acoes-reg:empty{display:none}
+.acoes-reg a{padding:4px 14px;border:2px solid var(--c);border-radius:30px;color:var(--c);text-decoration:none;font-weight:600;font-size:.88rem}
+.acoes-reg a:hover{background:var(--c);color:#fff}
+.acoes-reg span{font-size:.85rem;color:#565b78}
+.nada{padding:24px 0}
+#fonte{font-size:.85rem;color:#565b78;margin-top:14px}
+@media(max-width:560px){.reg{grid-template-columns:1fr;padding:16px 8px}}
+</style>
+</body>
+</html>
