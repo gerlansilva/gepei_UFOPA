@@ -44,7 +44,7 @@ h1{font-weight:300;font-size:clamp(2rem,4.6vw,3.3rem);letter-spacing:-.01em;text
 .duas li a{color:inherit;text-decoration-color:#9fb0e6}
 @media(max-width:700px){header{justify-content:center}header>a img{width:130px}nav{gap:4px 22px}.duas{grid-template-columns:1fr;gap:32px;margin-top:64px}}
 </style>
-<header><a href="#inicio" aria-label="Início"><img src="marca.png" alt="GEPEI"></a><nav aria-label="Áreas"><a href="#pesquisa" style="--c:#1d7f38">Pesquisa</a><a href="#pessoas" style="--c:#d4212b">Pessoas</a><a href="#livros" style="--c:#1d7f38">Livros</a><a href="#acervo" style="--c:#043eb8">Acervo</a><a href="#acoes" style="--c:#c94a10">Ações</a><a href="#contato" style="--c:#043eb8">Contato</a></nav></header>
+<header><a href="#inicio" aria-label="Início"><img src="marca.png" alt="GEPEI"></a><nav aria-label="Áreas"><a href="#pesquisa" style="--c:#1d7f38">Pesquisa</a><a href="#pessoas" style="--c:#d4212b">Quem constrói</a><a href="#livros" style="--c:#1d7f38">Livros</a><a href="#acervo" style="--c:#043eb8">Acervo</a><a href="#acoes" style="--c:#c94a10">Ações</a><a href="#contato" style="--c:#043eb8">Contato</a></nav></header>
 <main>
 <section id="inicio">
 <div class="heroi">
@@ -82,10 +82,9 @@ h1{font-weight:300;font-size:clamp(2rem,4.6vw,3.3rem);letter-spacing:-.01em;text
 @media(max-width:600px){.nucleo{grid-template-columns:1fr}}
 </style>
 <section id="pessoas" class="tela">
-<h2 style="color:#d4212b">Pessoas</h2>
-<ul class="nucleo" id="nucleo"></ul>
-<div class="abas" id="fPessoas"></div>
-<ul class="nomes" id="gente"></ul>
+<h2>Quem constrói o grupo</h2>
+<div id="time"></div>
+<div id="listas"></div>
 </section>
 
 <style>
@@ -135,18 +134,14 @@ h1{font-weight:300;font-size:clamp(2rem,4.6vw,3.3rem);letter-spacing:-.01em;text
 </ul>
 </section>
 <section id="contato" class="tela">
-<img class="peixe" src="marca-b.png" alt=""><h2>Venha conversar com a gente</h2>
-<div class="contato-grade"><figure class="mapa"><svg viewBox="30 30 390 270" role="img" aria-label="Mapa de Santarém com a UFOPA, Unidade Rondon, na Avenida Marechal Rondon">
+<div class="topo"><img class="peixe" src="marca-b.png" alt=""><h2>Venha conversar com a gente</h2></div>
+<div class="contato-grade"><div class="onde"><figure class="mapa"><svg viewBox="30 30 390 270" role="img" aria-label="Mapa de Santarém com a UFOPA, Unidade Rondon, na Avenida Marechal Rondon">
 <rect class="chao" x="30" y="30" width="390" height="270"/>
 <path class="rio" d="M30 30H420V48L375 56L338 72L294 82L203 83L136 101L100 109L30 124Z"/>
 <text class="nrio" x="210" y="58">Rio Tapajós</text><path class="rondon" d="M154 201L251 180L300 174L417 150M290 175L251 179L154 200M417 149L290 175M154 201L108 211"/><path class="rua" d="M148 174L409 120M408 119L148 173M99 183L56 193M140 175L99 183M56 193L33 197M140 175L148 174"/><path class="rua" d="M365 98L143 146M50 165L124 149M393 92L365 98M143 146L124 149"/><path class="rua" d="M376 174L293 195L231 208M231 208L159 223M159 223L105 235M105 235L80 239"/><path class="rua" d="M145 159L398 105L403 97M83 173L132 161M39 183L83 173M132 161L145 159"/><path class="rua" d="M135 106L100 115M375 61L365 62L338 77L314 85L294 88L203 89L184 92L136 107M318 84L336 80"/><path class="rua" d="M126 65L148 174M159 223L173 293L183 312M166 254L149 173M183 312L175 293L166 254M149 173L139 122M148 174L159 223M136 107L127 65M192 342L183 312M183 312L190 343M139 122L136 107M192 353L193 345"/><text x="262" y="192" transform="rotate(-12 262 192)">Av. Marechal Rondon</text><text x="296" y="154" transform="rotate(-12 296 154)">Av. Mendonça Furtado</text><text x="62" y="157" transform="rotate(-12 62 157)">Av. Rui Barbosa</text><text x="236" y="221" transform="rotate(-13 236 221)">Av. Borges Leal</text><text x="268" y="125" transform="rotate(-12 268 125)">Av. São Sebastião</text><text x="222" y="82" transform="rotate(0 222 82)">Av. Tapajós</text><text x="162" y="240" transform="rotate(78 162 240)">Cuiabá</text>
 <path class="campus" d="M180 183L181 194L187 193L185 182Z"/>
 <circle class="onda" cx="183" cy="188" r="8"/><circle class="ponto" cx="183" cy="188" r="6"/>
-<rect class="placa" x="141" y="160" width="84" height="17" rx="8.5"/><text class="aqui" x="183" y="172" text-anchor="middle">GEPEI na UFOPA</text></svg>
-<figcaption>UFOPA, Unidade Rondon, Prédio H, 3º andar<br>Av. Marechal Rondon, s/n, Caranazal, Santarém, Pará<br>(93) 2101-3624
-<a class="rota" href="https://www.google.com/maps/search/?api=1&query=-2.4288,-54.7317" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.500a2.5 2.5 0 0 1 0 5z"/></svg>Como chegar</a>
-<a class="insta" href="https://www.instagram.com/gepeiufopa/" target="_blank" rel="noopener" aria-label="Instagram do GEPEI" title="Instagram @gepeiufopa"><img src="instagram.png" alt="" width="48" height="48"></a>
-<small>Mapa: © colaboradores do OpenStreetMap</small></figcaption></figure><form class="caixa" id="fale">
+<rect class="placa" x="141" y="160" width="84" height="17" rx="8.5"/><text class="aqui" x="183" y="172" text-anchor="middle">GEPEI na UFOPA</text></svg></figure><ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg><div>UFOPA, Unidade Rondon, Prédio H, 3º andar<br>Av. Marechal Rondon, s/n, Caranazal, Santarém, Pará<br><a href="https://www.google.com/maps/search/?api=1&query=-2.4288,-54.7317" target="_blank" rel="noopener">Como chegar</a></div></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3l1.5 5-2 1.5a12 12 0 0 0 6 6l1.5-2 5 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg><a href="tel:+559321013624">(93) 2101-3624</a></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><a href="mailto:gepei2015@gmail.com">gepei2015@gmail.com</a></li><li><img src="instagram.png" alt="" width="24" height="24"><a href="https://www.instagram.com/gepeiufopa/" target="_blank" rel="noopener">@gepeiufopa</a></li></ul><small>Mapa: © colaboradores do OpenStreetMap</small></div><form class="caixa" id="fale">
 <label>Seu nome<input name="nome" required autocomplete="name"></label>
 <label>Seu e-mail<input name="email" type="email" required autocomplete="email"></label>
 <label>Mensagem<textarea name="msg" rows="5" required></textarea></label>
@@ -276,9 +271,26 @@ const DOI={"BNCC in pedagogical projects of quilombola school education units in
 
 function botoes(alvo,itens,fn){itens.forEach(([v,r],i)=>{const b=el('button',r);b.type='button';b.dataset.v=v;b.setAttribute('aria-pressed',!i);b.onclick=()=>{alvo.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(v)};alvo.append(b)})}
 
-roda.forEach(([n,p])=>{const li=el('li');li.append(el('b',n),el('span',p));$('#nucleo').append(li)});
-const verGente=k=>$('#gente').replaceChildren(...gente[k].map(n=>el('li',n)));
-botoes($('#fPessoas'),Object.keys(gente).map(k=>[k,k]),verGente);verGente(Object.keys(gente)[0]);
+
+(()=>{const L='https://busca-cv-lattes.cnpq.br/curriculo/';
+const ficha={
+'Sinara Almeida da Costa':{f:'sinara',l:['Doutora em Educação, UFC','Professora do curso de Pedagogia, UFOPA','Líder do grupo'],c:L+'4985156340614183'},
+'Leide Daiana Marques da Silva':{f:'leide',l:['Doutoranda em Educação, UFOPA','Professora da Educação Infantil'],c:L+'2101418554045330'},
+'Ilana Silva da Silva':{f:'ilana',l:['Mestra em Educação, UFOPA','Professora da Educação Infantil'],c:'http://lattes.cnpq.br/5593846377354717'},
+'Géssica de Aguiar Lima':{l:['Doutora formada no grupo, 2024']},
+'Jeyse Sunaya Almeida de Vasconcelos':{l:['Doutora formada no grupo, 2025']},
+'Rosimeire Costa de Andrade Cruz':{l:['Líder do grupo']}};
+const az=a=>[...a].sort((x,y)=>x.localeCompare(y,'pt'));
+const cartao=n=>{const d=ficha[n]||{l:[]},li=el('li');li.className='pessoa';
+let r;if(d.f){r=el('img');r.src='foto-'+d.f+'.jpg';r.alt='Foto de '+n;r.width=r.height=120}else{const p=n.split(' ');r=el('i',p[0][0]+p[p.length-1][0]);r.setAttribute('aria-hidden','true')}
+r.classList.add('retrato');li.append(r,el('b',n),...d.l.map(x=>el('span',x)));
+if(d.c){const a=el('a','Currículo Lattes');a.href=d.c;a.target='_blank';a.rel='noopener';li.append(a)}return li};
+[['Doutoras',['Sinara Almeida da Costa','Géssica de Aguiar Lima','Jeyse Sunaya Almeida de Vasconcelos'],3],
+['Doutoranda',['Leide Daiana Marques da Silva'],1],
+['Mestras',gente['Mestras no grupo'],4],
+['Pesquisadoras',['Rosimeire Costa de Andrade Cruz','Silvia Helena Vieira Cruz','Jorgiana Ricardo Pereira'],4]].forEach(([nome,quem,col])=>{
+const g=el('div');g.className='grau c'+col;const u=el('ul');u.append(...az(quem).map(cartao));g.append(el('h3',nome),u);$('#time').append(g)});
+['Mestrandas e mestrandos','Graduação','Já passaram pela roda'].forEach((k,i)=>{const g=el('div');g.className='rol'+(i==2?' todos':'');const u=el('ul');u.append(...az(gente[k]).map(n=>el('li',n)));g.append(el('h3',k),u);$('#listas').append(g)})})();
 
 const ano=r=>+r.match(/(\d{4})\D*$/)[1];
 const semAno=([t,r])=>({t,r:r.replace(/, \d{4}$/,''),a:ano(r)});
@@ -291,7 +303,7 @@ const simples=([t,r])=>{const o=semAno([t,r]);return{t:o.t,a:o.a,quem:o.r}};
 const tese=([n,a,au,t,id],i)=>{const x=TES[au+'|'+n]||{},doc=n==='d';return{t:x.t||t,a,quem:au,k:x.k,r:x.r,o:x.o,url:x.id||id?R+(x.id||id):'',
 onde:a?(doc?'Tese de doutorado · Educanorte':'Dissertação de mestrado · UFOPA'):(doc?'Tese em andamento':'Dissertação em andamento')}};
 const obras={art,cap:P['Capítulos desde 2020'].map(simples),tes:T.filter(x=>x[0]==='d').map(tese),dis:T.filter(x=>x[0]!=='d').map(tese),tcc:TCC};
-let aba='art',buscando=false;
+let aba='art',buscando=false,tema='';function marcaTema(){document.querySelectorAll('.seixos button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tema===tema))}
 Object.entries(obras).forEach(([k,l])=>l.forEach(o=>o.cat=k));obras.tudo=Object.values(obras).flat();
 const chave=o=>sem([o.t,o.quem,o.onde,o.o||'',o.a||'Em curso',(o.k||[]).join(' '),o.r||''].join(' '));
 const PALETA=['#1d7f38','#c4470c','#043eb8','#d4212b','#6b2fa0','#00707a','#a3155c','#1c234c','#7a5200'],REV=[...new Set(art.map(o=>o.onde))].sort(),corDe=n=>PALETA[REV.indexOf(n)%PALETA.length];
@@ -302,11 +314,11 @@ const botao=(txt,url)=>{const a=el('a',txt);a.href=url;a.target='_blank';a.rel='
 function desenha(){const termos=sem($('#q').value.trim()).split(/\s+/).filter(Boolean),ano=$('#fAno').value,ordem=$('#fOrdem').value;
 if(termos.length&&!buscando){buscando=true;aba='tudo';anos()}else if(!termos.length&&buscando){buscando=false;if(aba==='tudo'){aba='art';anos()}}
 $('#abas').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===aba));
-const passa=o=>termos.every(q=>chave(o).includes(q))&&(!ano||String(o.a)===ano);
+const passa=o=>(!tema||o.temas.includes(tema))&&termos.every(q=>chave(o).includes(q))&&(!ano||String(o.a)===ano);
 $('#abas').querySelectorAll('button').forEach(b=>b.querySelector('small').textContent=obras[b.dataset.v].filter(passa).length);
 const v=obras[aba].filter(passa).sort((x,y)=>ordem==='cit'?(y.cit||0)-(x.cit||0):ordem==='az'?x.t.localeCompare(y.t,'pt'):ordem==='antigo'?(x.a||9999)-(y.a||9999):(y.a||9999)-(x.a||9999));
 const L=$('#lista');L.replaceChildren();$('#conta').textContent=v.length+(v.length===1?' resultado':' resultados');
-$('#limpar').hidden=!termos.length&&!ano;
+$('#limpar').hidden=!termos.length&&!ano&&!tema;if(tema)$('#conta').append(' em '+tema);
 if(!v.length){L.append(el('li','Nada encontrado aqui. Tente outra palavra ou olhe as outras abas.','nada'));return}
 v.forEach(o=>{if(o.cat!=='cap'){L.append(cartao(o,termos));return}
 const li=el('li','','reg'),corpo=el('div'),h=el('h4'),p=el('p');marcar(h,o.t,termos);marcar(p,(aba==='tudo'?'Capítulo de livro. ':'')+o.quem,termos);
@@ -329,7 +341,7 @@ function anos(){const s=$('#fAno');s.replaceChildren(new Option('Todos os anos',
 $('#fonte').hidden=aba!=='art'}
 botoes($('#abas'),[['art','Artigos'],['cap','Capítulos'],['tes','Teses'],['dis','Dissertações'],['tcc','TCC'],['tudo','Tudo']],v=>{aba=v;anos();desenha()});
 $('#abas').querySelectorAll('button').forEach(b=>b.append(el('small')));
-$('#q').oninput=desenha;$('#fAno').onchange=$('#fOrdem').onchange=desenha;$('#limpar').onclick=()=>{$('#q').value='';$('#fAno').value='';desenha()};anos();desenha();
+$('#q').oninput=desenha;$('#fAno').onchange=$('#fOrdem').onchange=desenha;$('#limpar').onclick=()=>{tema='';marcaTema();$('#q').value='';$('#fAno').value='';desenha()};anos();desenha();
 
 
 
@@ -642,5 +654,90 @@ let n=10;const aplica=()=>{[...L.children].forEach((li,i)=>li.hidden=i>=n);const
 mais.onclick=()=>{n+=10;aplica()};
 new MutationObserver(()=>{n=10;aplica()}).observe(L,{childList:true});aplica()})();
 </script>
+<style>
+#time{display:grid;grid-template-columns:repeat(4,1fr);gap:32px 16px;align-items:stretch}
+#pessoas h3{font:600 1.15rem Shan,sans-serif;color:#fff;margin:0 0 12px;text-align:center}
+.grau{display:flex;flex-direction:column}.grau.c3{grid-column:span 3}.grau.c4{grid-column:1/-1}
+.grau ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:16px;flex:1}
+.pessoa{flex:1 1 220px;max-width:300px;background:#fff;color:#1c234c;border-radius:32px 14px 32px 14px;padding:22px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.retrato{width:120px;height:120px;border-radius:50%;object-fit:cover;margin-bottom:8px}
+i.retrato{display:grid;place-items:center;font:700 2rem Shan,sans-serif;font-style:normal;background:#fde8e9;color:#d4212b}
+.pessoa b{font:600 1.02rem/1.25 Shan,sans-serif}.pessoa span{font-size:.85rem;line-height:1.35}
+.pessoa a{margin-top:auto;font-size:.82rem;font-weight:600;border:1.5px solid #d4212b;color:#d4212b!important;border-radius:30px;padding:3px 14px;text-decoration:none;position:relative;top:4px}
+#listas{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:40px;border-top:1px solid #ffffff55;padding-top:28px}
+.rol ul{list-style:none;columns:2 220px;column-gap:24px;font-size:.9rem;text-align:center}.rol li{padding:3px 0;break-inside:avoid}
+.rol.todos{grid-column:1/-1}.rol.todos ul{columns:4 200px}
+@media(max-width:999px){#time{grid-template-columns:1fr}#time>.grau{grid-column:auto}#listas{grid-template-columns:1fr}}
+</style>
+<script>
+(()=>{const REGRAS={
+'Brincadeira e desenvolvimento infantil':/brinc|faz de conta|desenvolvimento|personalidade|vivencias|humaniza|movimentos amplos|contacao de historia|imaginacao/,
+'Currículo e cultura na Educação Infantil':/curricul|bncc|base nacional|proposta pedagogica|diretrizes|planejamento|tempo integral|cultura(?! escrita)/,
+'Educação Infantil para as relações étnico-raciais':/etnic|racial|raciais|quilombol|antirracis|indigena/,
+'Formação e prática docente':/formacao|docen|professor|pratica|estagio|avaliacao|documentacao pedagogica/};
+obras.tudo.forEach(o=>{const s=sem(o.t+' '+(o.k||[]).join(' '));o.temas=Object.keys(REGRAS).filter(k=>REGRAS[k].test(s))});
+const vai=aonde=>document.querySelector(aonde).scrollIntoView();
+const abre=(k,nome)=>{tema=nome;aba=k;$('#q').value='';$('#fAno').value='';buscando=false;marcaTema();anos();desenha();vai('#acervo')};
+document.querySelectorAll('.seixos li').forEach(li=>{const nome=li.querySelector('span').textContent,n=obras.tudo.filter(o=>o.temas.includes(nome)).length;
+const b=el('button');b.type='button';b.dataset.tema=nome;b.setAttribute('aria-pressed','false');b.append(...li.childNodes);const txt=el('div');txt.append(b.querySelector('span'),el('small',n+(n===1?' trabalho':' trabalhos')));const sm=txt.lastChild;sm.replaceChildren(el('b',String(n)),n===1?' trabalho':' trabalhos');b.append(txt);b.onclick=()=>abre('tudo',nome);li.append(b)});
+const feito=k=>obras[k].filter(o=>o.a).length,num=el('ul');num.id='numeros';
+[[feito('art'),'artigos','art','#1d7f38'],[document.querySelectorAll('#estante>li').length,'livros','','#d4212b'],[feito('cap'),'capítulos','cap','#c4470c'],[feito('tes'),'teses defendidas','tes','#043eb8'],[feito('dis'),'dissertações defendidas','dis','#6b2fa0'],[feito('tcc'),'TCC','tcc','#1c234c']].forEach(([n,nome,k,cor])=>{const li=el('li'),b=el('button');b.type='button';b.style.setProperty('--c',cor);b.append(el('b',String(n)),el('span',nome));b.onclick=()=>{if(!k)return vai('#livros');abre(k,'')};li.append(b);num.append(li)});
+document.querySelector('#pesquisa>h2').after(num)})();
+</script>
+<style>
+#numeros{grid-column:1/-1;list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:0 0 28px}
+#numeros button{width:100%;height:100%;background:none;border:0;cursor:pointer;color:var(--c);display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px;border-radius:20px}
+#numeros button:hover{background:color-mix(in srgb,var(--c) 9%,#fff)}
+#numeros b{font:700 2.8rem/1 Shan,sans-serif}#numeros span{font:600 .9rem Fig,sans-serif;color:#1c234c;text-align:center}
+.seixos li{padding:0!important}
+.seixos li button{width:100%;height:100%;display:flex;align-items:center;gap:14px;padding:18px 22px;background:none;border:0;border-radius:inherit;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.seixos li button[aria-pressed="true"]{box-shadow:inset 0 0 0 4px #ffe27a}
+.seixos small{display:block;margin-top:6px;font:600 .85rem Fig,sans-serif;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:699px){#numeros{grid-template-columns:repeat(3,1fr)}#numeros b{font-size:2.2rem}}
+</style>
+<style>
+body #pesquisa .seixos li{min-height:0!important;border-radius:34px 18px 34px 18px!important;transition:transform .3s,border-radius .3s}
+body #pesquisa .seixos li:hover{transform:translateY(-5px);border-radius:18px 34px 18px 34px!important}
+body #pesquisa .seixos li button{flex-direction:column;align-items:stretch;gap:14px;padding:22px;position:relative}
+body #pesquisa .seixos li button>div{display:flex;flex-direction:column;flex:1}
+body #pesquisa .seixos li img{height:72px;width:52px;object-fit:contain;object-position:left bottom;align-self:flex-start}
+body #pesquisa .seixos span{font-size:1.12rem;line-height:1.3}
+body #pesquisa .seixos small{position:absolute;top:20px;right:24px;margin:0;display:flex;flex-direction:column;align-items:flex-end;text-decoration:none;font:600 .85rem Fig,sans-serif}
+body #pesquisa .seixos small b{font:700 3.2rem/1 Shan,sans-serif}
+#pesquisa .par{margin-bottom:10px;border:0!important;background:#eef7f0;border-radius:24px 12px 24px 12px;padding:18px 22px}
+
+</style>
+<style>
+body #contato.tela{display:block;padding-block:56px 72px}
+body #contato .topo{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+body #contato .topo .peixe{width:140px;margin:0}
+body #contato .topo h2{margin:0;text-align:center}
+body #contato .contato-grade{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;max-width:1040px;margin:0 auto;padding:0;align-items:stretch;text-align:left}
+#contato .onde{background:#fff;color:#1c234c;border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
+#contato .onde figure{margin:0}#contato .onde figure svg{width:100%;height:auto;display:block;border-radius:0}
+#contato .onde ul{list-style:none;padding:20px 28px 4px;display:flex;flex-direction:column;gap:14px;font-size:.95rem;line-height:1.5;border-top:1px solid #dfe2ee}
+#contato .onde li{display:grid;grid-template-columns:24px 1fr;gap:14px;align-items:start}
+#contato .ic{width:24px;height:24px;fill:none;stroke:#043eb8;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+body #contato .onde a{color:#043eb8!important;font-weight:600;text-decoration:none}
+#contato .onde small{margin-top:auto;padding:10px 28px 16px;font-size:.7rem;color:#565b78}
+body #contato .caixa{margin:0;display:flex;flex-direction:column}
+#contato .caixa label:has(textarea){flex:1;display:flex;flex-direction:column}#contato .caixa textarea{flex:1}
+#contato .caixa #aviso:has(a){display:none}
+@media(max-width:800px){body #contato .contato-grade{grid-template-columns:1fr}}
+</style>
+<style>
+body #acoes .acoes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+body #acoes .acoes li{display:flex;flex-direction:column;gap:8px;position:relative;background:#fff;color:#1c234c;border:0!important;border-radius:34px 14px 34px 14px;padding:24px 26px 28px;transition:transform .3s,border-radius .3s}
+body #acoes .acoes li:hover{transform:translateY(-5px);border-radius:14px 34px 14px 34px}
+body #acoes .acoes li::before{font-size:2.6rem!important;line-height:1;color:#c4470c;margin-bottom:8px}
+body #acoes .acoes h3{color:#1c234c;font-size:1.15rem;line-height:1.3;margin:0}
+body #acoes .acoes p{color:#1c234c;font-size:.95rem;line-height:1.55;margin:0}
+#acoes .acoes li::after{content:"";position:absolute;top:18px;right:22px;width:40px;height:56px;background:#c4470c;-webkit-mask:url(v-b.png) center/contain no-repeat;mask:url(v-b.png) center/contain no-repeat}
+#acoes .acoes li:nth-child(4n+2)::after{-webkit-mask-image:url(r-b.png);mask-image:url(r-b.png)}
+#acoes .acoes li:nth-child(4n+3)::after{-webkit-mask-image:url(m-b.png);mask-image:url(m-b.png)}
+#acoes .acoes li:nth-child(4n)::after{-webkit-mask-image:url(l-b.png);mask-image:url(l-b.png)}
+@media(max-width:999px){body #acoes .acoes{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){body #acoes .acoes{grid-template-columns:1fr}}
+</style>
 </body>
 </html>
