@@ -107,7 +107,7 @@ h1{font-weight:300;font-size:clamp(2rem,4.6vw,3.3rem);letter-spacing:-.01em;text
 </section>
 <section id="acervo" class="tela">
 <h2>Acervo</h2>
-<input class="busca" id="q" type="search" placeholder="Busque por título, autor, revista ou ano" aria-label="Buscar no acervo">
+<input class="busca" id="q" type="search" placeholder="Buscar palavra" aria-label="Buscar no acervo">
 <div class="abas" id="abas"></div>
 <div class="filtros"><span id="conta" role="status"></span><button type="button" id="limpar" hidden>Limpar busca</button>
 <select id="fAno" aria-label="Filtrar por ano"></select>
@@ -145,6 +145,7 @@ h1{font-weight:300;font-size:clamp(2rem,4.6vw,3.3rem);letter-spacing:-.01em;text
 <rect class="placa" x="141" y="160" width="84" height="17" rx="8.5"/><text class="aqui" x="183" y="172" text-anchor="middle">GEPEI na UFOPA</text></svg>
 <figcaption>UFOPA, Unidade Rondon, Prédio H, 3º andar<br>Av. Marechal Rondon, s/n, Caranazal, Santarém, Pará<br>(93) 2101-3624
 <a class="rota" href="https://www.google.com/maps/search/?api=1&query=-2.4288,-54.7317" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.500a2.5 2.5 0 0 1 0 5z"/></svg>Como chegar</a>
+<a class="insta" href="https://www.instagram.com/gepeiufopa/" target="_blank" rel="noopener" aria-label="Instagram do GEPEI" title="Instagram @gepeiufopa"><img src="instagram.png" alt="" width="48" height="48"></a>
 <small>Mapa: © colaboradores do OpenStreetMap</small></figcaption></figure><form class="caixa" id="fale">
 <label>Seu nome<input name="nome" required autocomplete="name"></label>
 <label>Seu e-mail<input name="email" type="email" required autocomplete="email"></label>
@@ -290,7 +291,8 @@ const simples=([t,r])=>{const o=semAno([t,r]);return{t:o.t,a:o.a,quem:o.r}};
 const tese=([n,a,au,t,id],i)=>{const x=TES[au+'|'+n]||{},doc=n==='d';return{t:x.t||t,a,quem:au,k:x.k,r:x.r,o:x.o,url:x.id||id?R+(x.id||id):'',
 onde:a?(doc?'Tese de doutorado · Educanorte':'Dissertação de mestrado · UFOPA'):(doc?'Tese em andamento':'Dissertação em andamento')}};
 const obras={art,cap:P['Capítulos desde 2020'].map(simples),tes:T.filter(x=>x[0]==='d').map(tese),dis:T.filter(x=>x[0]!=='d').map(tese),tcc:TCC};
-let aba='art';
+let aba='art',buscando=false;
+Object.entries(obras).forEach(([k,l])=>l.forEach(o=>o.cat=k));obras.tudo=Object.values(obras).flat();
 const chave=o=>sem([o.t,o.quem,o.onde,o.o||'',o.a||'Em curso',(o.k||[]).join(' '),o.r||''].join(' '));
 const PALETA=['#1d7f38','#c4470c','#043eb8','#d4212b','#6b2fa0','#00707a','#a3155c','#1c234c','#7a5200'],REV=[...new Set(art.map(o=>o.onde))].sort(),corDe=n=>PALETA[REV.indexOf(n)%PALETA.length];
 function marcar(no,txt,termos){const base=[...txt].map(c=>sem(c)||' ').join('');const m=new Array(txt.length).fill(false);
@@ -298,22 +300,24 @@ termos.forEach(q=>{for(let i=base.indexOf(q);i>=0;i=base.indexOf(q,i+1))m.fill(t
 for(let i=0;i<txt.length;){let j=i;while(j<txt.length&&m[j]===m[i])j++;const s=txt.slice(i,j);no.append(m[i]?el('mark',s):s);i=j}}
 const botao=(txt,url)=>{const a=el('a',txt);a.href=url;a.target='_blank';a.rel='noopener';return a};
 function desenha(){const termos=sem($('#q').value.trim()).split(/\s+/).filter(Boolean),ano=$('#fAno').value,ordem=$('#fOrdem').value;
+if(termos.length&&!buscando){buscando=true;aba='tudo';anos()}else if(!termos.length&&buscando){buscando=false;if(aba==='tudo'){aba='art';anos()}}
+$('#abas').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===aba));
 const passa=o=>termos.every(q=>chave(o).includes(q))&&(!ano||String(o.a)===ano);
 $('#abas').querySelectorAll('button').forEach(b=>b.querySelector('small').textContent=obras[b.dataset.v].filter(passa).length);
 const v=obras[aba].filter(passa).sort((x,y)=>ordem==='cit'?(y.cit||0)-(x.cit||0):ordem==='az'?x.t.localeCompare(y.t,'pt'):ordem==='antigo'?(x.a||9999)-(y.a||9999):(y.a||9999)-(x.a||9999));
 const L=$('#lista');L.replaceChildren();$('#conta').textContent=v.length+(v.length===1?' resultado':' resultados');
 $('#limpar').hidden=!termos.length&&!ano;
 if(!v.length){L.append(el('li','Nada encontrado aqui. Tente outra palavra ou olhe as outras abas.','nada'));return}
-v.forEach(o=>{if(aba!=='cap'){L.append(cartao(o,termos));return}
-const li=el('li','','reg'),corpo=el('div'),h=el('h4'),p=el('p');marcar(h,o.t,termos);marcar(p,o.quem,termos);
+v.forEach(o=>{if(o.cat!=='cap'){L.append(cartao(o,termos));return}
+const li=el('li','','reg'),corpo=el('div'),h=el('h4'),p=el('p');marcar(h,o.t,termos);marcar(p,(aba==='tudo'?'Capítulo de livro. ':'')+o.quem,termos);
 corpo.append(h,p);li.append(figura('fig',L.children.length),el('b',String(o.a)),corpo);L.append(li)})}
 const FIGURAS=['v','r','m','l'];
 function figura(cls,i){const f=el('img','',cls);f.src=FIGURAS[i%4]+'-b.png';f.alt='';return f}
-function cartao(o,termos){const li=el('li','','art'),ano=el('div','','selo'),c=el('div','','miolo');const i=aba==='art'?art.indexOf(o):obras[aba].indexOf(o);li.style.setProperty('--c',aba==='art'?corDe(o.onde):PALETA[i%5]);
+function cartao(o,termos){const li=el('li','','art'),ano=el('div','','selo'),c=el('div','','miolo');const i=obras[o.cat].indexOf(o);li.style.setProperty('--c',o.cat==='art'?corDe(o.onde):PALETA[i%5]);
 ano.append(el('b',o.a?String(o.a):'Em curso',o.a?'':'curso'),figura('mini',i));li.append(figura('fig',i));
 const clicavel=(txt,cls)=>{const b=el('button','',cls);b.type='button';b.title='Ver tudo com '+txt;marcar(b,txt,termos);b.onclick=()=>{$('#q').value=txt;desenha();$('#acervo').scrollIntoView()};return b};
 const h=el('h4');marcar(h,o.t,termos);
-const autores=el('div','','autores');o.quem.split(/, | e /).forEach(n=>autores.append(clicavel(n,'autor')));
+const autores=el('div','','autores');o.quem.replace('Fernandes e Silva','Fernandes§Silva').split(/, | e /).forEach(n=>autores.append(clicavel(n.replace('§',' e '),'autor')));
 c.append(clicavel(o.onde,'revista'),h,autores);if(o.o){const or=el('div','','orienta');or.append('Orientação: ',clicavel(o.o,'autor'));c.append(or)}
 if(o.k&&o.k.length){const k=el('div','','chaves');k.setAttribute('aria-label','Palavras-chave');o.k.forEach(x=>k.append(clicavel(x,'chave')));c.append(k)}
 const pe=el('div','','pe'),ler=o.url||o.pdf||(o.doi?'https://doi.org/'+o.doi:''),rotulo=o.url?'Ver no repositório':'Ler o texto';
@@ -323,7 +327,7 @@ else{if(ler)pe.append(botao(rotulo,ler));c.append(pe)}
 li.append(ano,c);return li}
 function anos(){const s=$('#fAno');s.replaceChildren(new Option('Todos os anos',''));[...new Set(obras[aba].map(o=>o.a).filter(Boolean))].sort((a,b)=>b-a).forEach(a=>s.add(new Option(a,a)));
 $('#fonte').hidden=aba!=='art'}
-botoes($('#abas'),[['art','Artigos'],['cap','Capítulos'],['tes','Teses'],['dis','Dissertações'],['tcc','TCC']],v=>{aba=v;anos();desenha()});
+botoes($('#abas'),[['art','Artigos'],['cap','Capítulos'],['tes','Teses'],['dis','Dissertações'],['tcc','TCC'],['tudo','Tudo']],v=>{aba=v;anos();desenha()});
 $('#abas').querySelectorAll('button').forEach(b=>b.append(el('small')));
 $('#q').oninput=desenha;$('#fAno').onchange=$('#fOrdem').onchange=desenha;$('#limpar').onclick=()=>{$('#q').value='';$('#fAno').value='';desenha()};anos();desenha();
 
@@ -420,13 +424,13 @@ header>a img{width:110px}
 @media(prefers-reduced-motion:reduce){.capa{transition:none}}
 </style><script>
 /* para pôr uma capa real: salve o arquivo ao lado da página e escreva o nome dele em CAPAS */
-const CAPAS={conhecimento:'capa-conhecimento.jpg',teoria:'capa-teoria.jpg',desafios:'capa-desafios.jpg'};
-[["Conhecimento e formação na educação escolar (Educação na Amazônia, v. 2)", "Britto e Costa (orgs.)", "CRV", 2021, "978-65-251-0331-0", "https://loja.editoracrv.com.br/produtos/conhecimento-e-formacao-na-educacao-escolar-educacao-na-amazonia-colecao-educacao-na-amazonia-volume-2-hn20b/", "#043eb8", "conhecimento"], ["Teoria histórico-cultural na Educação Infantil: conversando com professoras e professores", "Costa e Mello (orgs.)", "CRV", 2017, "978-85-444-1731-7", "https://loja.editoracrv.com.br/produtos/teoria-historico-cultural-na-educacao-infantilconversando-com-professoras-e-professores/", "#d4212b", "teoria"], ["Desafios para a docência na Educação Infantil no século XXI", "Costa e Brasileiro (orgs.)", "CRV", 2017, "978-85-444-1726-3", "https://loja.editoracrv.com.br/produtos/desafios-para-a-docencia-na-educacao-infantil-no-seculo-xxi-tspcs/", "#1d7f38", "desafios"], ["Ensaios e relatos em Educação Infantil", "Costa (org.)", "CRV", 2017, "", "https://doi.org/10.24824/978854441570.2", "#c4470c", "ensaios"], ["A Educação Infantil no centro do debate", "Colares e Costa (orgs.)", "CRV", 2016, "978-85-444-1460-6", "https://loja.editoracrv.com.br/produtos/a-educacao-infantil-no-centro-do-debate-do-direito-adquirido-as-praticas-cotidianas-desenvolvidas-nas-creches-e-pre-esc", "#1c234c", "debate"], ["Educação Integral: concepções e práticas", "Costa e Colares (orgs.)", "CRV", 2016, "978-85-444-1111-7", "https://www.editoracrv.com.br/produtos/detalhes/31865-detalhes", "#043eb8", "integral"], ["Orientações Curriculares para a Educação Infantil", "Costa, Leitão, Oliveira e Andrade", "SEDUC, Ceará", 2011, "", "https://fep.if.usp.br/~profis/arquivo/docs_curriculares/CE/Ceara_Orientacoes_Curriculares_para_a_Educacao_Infantil.pdf", "#d4212b", "orientacoes"]].forEach(([t,quem,ed,ano,isbn,url,cor,k])=>{const li=document.createElement('li');li.style.setProperty('--c',cor);
+const CAPAS={conhecimento:'capa-conhecimento.jpg',teoria:'capa-teoria.jpg',desafios:'capa-desafios.jpg',ensaios:'capa-ensaios.jpg',debate:'capa-debate.jpg',integral:'capa-integral.jpg',orientacoes:'capa-orientacoes.jpg'};
+[["Conhecimento e formação na educação escolar (Educação na Amazônia, v. 2)", "Britto e Costa (orgs.)", "CRV", 2021, "978-65-251-0331-0", "https://loja.editoracrv.com.br/produtos/conhecimento-e-formacao-na-educacao-escolar-educacao-na-amazonia-colecao-educacao-na-amazonia-volume-2-hn20b/", "#043eb8", "conhecimento"], ["Teoria histórico-cultural na Educação Infantil: conversando com professoras e professores", "Costa e Mello (orgs.)", "CRV", 2017, "978-85-444-1731-7", "https://loja.editoracrv.com.br/produtos/teoria-historico-cultural-na-educacao-infantilconversando-com-professoras-e-professores/", "#d4212b", "teoria"], ["Desafios para a docência na Educação Infantil no século XXI", "Costa e Brasileiro (orgs.)", "CRV", 2017, "978-85-444-1726-3", "https://loja.editoracrv.com.br/produtos/desafios-para-a-docencia-na-educacao-infantil-no-seculo-xxi-tspcs/", "#1d7f38", "desafios"], ["Ensaios e relatos em Educação Infantil", "Sinara Almeida da Costa (org.)", "CRV", 2017, "", "https://loja.editoracrv.com.br/produtos/ensaios-e-relatos-em-educacao-infantil-1udhs/", "#c4470c", "ensaios"], ["A Educação Infantil no centro do debate: do direito adquirido às práticas cotidianas desenvolvidas nas creches e pré-escolas", "Colares e Costa (orgs.)", "CRV", 2020, "978-85-444-1460-6", "https://www.amazon.com.br/dp/8544414605", "#1c234c", "debate"], ["Educação integral: concepções e práticas à luz dos condicionantes singulares e universais", "Costa e Colares (orgs.)", "CRV", 2016, "978-85-444-1111-7", "https://loja.editoracrv.com.br/produtos/educacao-integral-concepcoes-e-praticas-a-luz-dos-condicionantes-singulares-e-universais-k6l14/", "#043eb8", "integral"], ["Orientações Curriculares para a Educação Infantil", "Zilma de Moraes Ramos de Oliveira, Maria Amália Simonetti Gomes de Andrade, Fátima Maria Araújo Saboia Leitão e Sinara Almeida da Costa", "SEDUC, Ceará", 2011, "", "https://fep.if.usp.br/~profis/arquivo/docs_curriculares/CE/Ceara_Orientacoes_Curriculares_para_a_Educacao_Infantil.pdf", "#d4212b", "orientacoes"]].forEach(([t,quem,ed,ano,isbn,url,cor,k])=>{const li=document.createElement('li');li.style.setProperty('--c',cor);
 const e=(tag,txt,cls)=>{const x=document.createElement(tag);if(txt)x.textContent=txt;if(cls)x.className=cls;return x};
 const capa=e(url?'a':'div','','capa');if(url){capa.href=url;capa.target='_blank';capa.rel='noopener';capa.setAttribute('aria-label','Abrir a página de '+t)}
 if(CAPAS[k]){const i=e('img');i.src=CAPAS[k];i.alt='Capa de '+t;capa.append(i)}else capa.append(e('b',t),e('i',ed));
 li.append(capa,e('strong',String(ano)),e('h3',t),e('p',quem+'. '+ed+(isbn?'. ISBN '+isbn:'')));
-if(url){const a=e('a',url.endsWith('.pdf')?'Ler o PDF':'Ver na editora','ver');a.href=url;a.target='_blank';a.rel='noopener';li.append(a)}
+if(url){const a=e('a',url.endsWith('.pdf')?'Ler o PDF':url.includes('amazon.com')?'Ver na Amazon':'Ver na editora','ver');a.href=url;a.target='_blank';a.rel='noopener';li.append(a)}
 document.getElementById('estante').append(li)});
 </script>
 <style>
@@ -466,6 +470,7 @@ document.getElementById('estante').append(li)});
 {nome:'UFOPA',url:'https://www.ufopa.edu.br/',arq:'logo-ufopa.png',alto:84},
 {nome:'ICED',url:'https://iced.ufopa.edu.br/',arq:'logo-iced.png',alto:64},
 {nome:'Diretório dos Grupos de Pesquisa no Brasil, CNPq',url:'http://dgp.cnpq.br/dgp/espelhogrupo/2631033371646254',arq:'logo-dgp.png'},
+{nome:'Instagram @gepeiufopa',url:'https://www.instagram.com/gepeiufopa/',arq:'instagram.png',alto:52},
 {nome:'Currículo Lattes da coordenadora',url:'http://lattes.cnpq.br/4985156340614183',arq:'logo-lattes.png',alto:44}].forEach(m=>{const li=document.createElement('li'),a=document.createElement('a');a.href=m.url;if(m.url[0]!=='#'){a.target='_blank';a.rel='noopener'}
 if(m.arq){const i=document.createElement('img');i.src=m.arq;i.alt=m.nome;a.title=m.nome;if(m.alto)i.style.height=m.alto+'px';a.append(i)}else a.textContent=m.nome;li.append(a);document.getElementById('marcas').append(li)});
 document.getElementById('fale').addEventListener('submit',async e=>{e.preventDefault();const f=e.target.elements,av=document.getElementById('aviso'),bt=e.target.querySelector('button');
@@ -543,7 +548,7 @@ bt.disabled=false});
 .orienta{font-size:.95rem;margin-top:4px}
 .selo b.curso{font-size:1.25rem;text-align:center;line-height:1.15}
 .art:not(.aberto):hover .orienta,.art:not(.aberto):has(:focus-visible) .orienta{color:#fff}
-#acervo .abas button:nth-child(5){--t:#6b2fa0}
+#acervo .abas button:nth-child(5){--t:#6b2fa0}#acervo .abas button:nth-child(6){--t:#1c234c}
 .reg mark{background:#ffe27a;color:inherit;border-radius:3px}
 .acoes-reg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 .acoes-reg:empty{display:none}
@@ -554,5 +559,88 @@ bt.disabled=false});
 #fonte{font-size:.85rem;color:#565b78;margin-top:14px}
 @media(max-width:560px){.reg{grid-template-columns:1fr;padding:16px 8px}}
 </style>
+<style>
+header{padding-inline:max(24px,calc(50% - 660px))}
+#inicio{padding:20px max(24px,calc(50% - 660px)) 64px}
+.heroi{min-height:0;gap:32px}
+#inicio h1{font-size:clamp(2rem,3.2vw,2.9rem)}
+#inicio .quem{font-size:1.05rem}
+.heroi .nada{max-width:400px;justify-self:center}
+body .tela h2{font-size:clamp(2rem,3.2vw,2.6rem);margin-bottom:22px}
+.tela,#livros.tela,#acervo.tela{padding:56px max(20px,calc(50% - 660px)) 72px}
+@media(min-width:1000px){
+.seixos{grid-template-columns:repeat(4,1fr);gap:16px}
+.seixos li{min-height:124px;padding:18px 22px;gap:14px}
+.seixos img{height:66px;width:42px}
+.seixos span{font-size:1.02rem}
+#pesquisa{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;align-content:start}
+#pesquisa>h2,#pesquisa>.seixos,#pesquisa>.sub{grid-column:1/-1}
+#pesquisa>.sub{font-size:1.15rem;margin:32px 0 8px}
+.par h4{font-size:1rem}.par p{font-size:.9rem}
+.nucleo{grid-template-columns:repeat(4,1fr)}
+#pessoas .nucleo b{font-size:1.08rem}.nucleo li{font-size:.9rem}
+#pessoas .abas{margin-top:26px}
+.nomes{columns:4 200px;font-size:.95rem}
+.estante{grid-template-columns:repeat(7,1fr);gap:28px 20px}
+.estante strong{font-size:1.15rem;margin-top:6px}
+.estante h3{font-size:.9rem!important}.estante p{font-size:.8rem}.ver{font-size:.85rem;padding:5px 12px}
+.capa{padding:14px 12px}.capa b{font-size:1rem}
+.acoes{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+.acoes li{grid-template-columns:70px 1fr;padding:16px 0;align-content:start;font-size:.95rem}
+.acoes li::before{font-size:1.25rem}.acoes h3{font-size:1.1rem}
+#contato.tela{display:grid;grid-template-columns:1fr 2.3fr;column-gap:40px;align-content:center;align-items:center;text-align:left}
+#contato .peixe{grid-area:1/1;align-self:end;width:min(260px,100%);justify-self:start}
+#contato>h2{grid-area:2/1;align-self:start;margin:0}
+#contato .contato-grade{grid-area:1/2/3/3;margin:0;padding:0;max-width:none;width:100%}
+#acervo.tela{display:grid;grid-template-columns:250px minmax(0,1fr);column-gap:28px;align-items:start}
+#acervo>h2{grid-column:1/-1}
+#acervo .lado{position:sticky;top:100px}
+#acervo .busca{min-height:48px;font-size:.95rem;padding:0 18px}
+#acervo .lado .abas{flex-direction:column;align-items:stretch;gap:8px;margin:16px 0}
+#acervo .lado .abas button{display:flex;justify-content:space-between;align-items:center;font-size:1rem;padding:6px 18px}
+#acervo .lado .abas button:hover{transform:translateX(4px)}
+.filtros{margin:0}#conta{width:100%}.filtros select,#limpar{width:100%}
+
+}
+@media(min-width:700px){
+#lista{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+#lista .art{margin:0;grid-template-columns:70px 1fr;border-radius:24px 12px 24px 12px}
+#lista .selo{padding:6px}#lista .selo b{font-size:1.3rem}#lista .selo b.curso{font-size:.95rem}
+#lista .miolo{padding:14px 16px}
+#lista .revista{font-size:.95rem;margin-bottom:4px}
+#lista .art h4{font-size:.98rem!important;margin-bottom:6px}
+#lista .autor,#lista .orienta{font-size:.84rem}
+#lista .chaves{margin-top:8px;gap:4px}#lista .chave{font-size:.75rem;padding:2px 9px}
+#lista .pe{margin-top:10px;gap:8px;padding-right:54px}
+#lista .pe a,#lista .abrir{font-size:.8rem;padding:4px 12px}
+#lista .resumo{font-size:.88rem;line-height:1.55}
+#lista .fig{width:44px;height:64px;right:12px}
+#lista .reg{grid-template-columns:52px 1fr;padding:14px 56px 14px 12px;border:1px solid #e3e5ee}
+#lista .reg>b{font-size:1.05rem}#lista .reg h4{font-size:.95rem!important}#lista .reg p{font-size:.84rem}
+#lista .art:hover,#lista .reg:hover{transform:translateY(-3px)}
+#lista .nada{grid-column:1/-1}
+}
+@media(min-width:700px) and (max-width:999px){.seixos{grid-template-columns:1fr 1fr}.seixos li{min-height:120px}.nucleo{grid-template-columns:repeat(3,1fr)}.estante{grid-template-columns:repeat(4,1fr)}}
+.tela>h2{text-align:center}
+#contato .mapa .insta{display:block;width:48px;margin:14px 0 0;border-radius:50%}.insta img{display:block;border-radius:50%}
+body #acervo .busca{min-height:36px;font-size:.85rem;padding:0 14px;border-width:1.5px!important}
+body #acervo .abas{gap:6px;margin:10px 0 14px}
+body #acervo .abas button{font-size:.85rem;padding:3px 13px;border-width:1.5px!important;line-height:1.4}
+#acervo .abas small{font-size:.75rem}
+#acervo .filtros{gap:6px}#conta{font-size:.82rem}
+#acervo .filtros select,#limpar{font-size:.8rem;padding:4px 10px;border-width:1.5px}
+@media(min-width:1000px){body #acervo.tela{grid-template-columns:200px minmax(0,1fr)}body #acervo .lado .abas{gap:5px;margin:10px 0}}
+#vermais{margin:24px auto 0;font-size:.95rem}
+</style>
+<script>
+(()=>{const s=document.getElementById('acervo'),lado=document.createElement('div'),corpo=document.createElement('div'),L=document.getElementById('lista');
+lado.className='lado';corpo.className='principal';
+lado.append(s.querySelector('#q'),s.querySelector('#abas'),s.querySelector('.filtros'));
+const mais=document.createElement('button');mais.type='button';mais.className='mais';mais.id='vermais';
+corpo.append(L,mais,s.querySelector('#fonte'));s.append(lado,corpo);
+let n=10;const aplica=()=>{[...L.children].forEach((li,i)=>li.hidden=i>=n);const r=L.children.length-n;mais.hidden=r<=0;mais.textContent='Mostrar mais '+Math.min(r,10)};
+mais.onclick=()=>{n+=10;aplica()};
+new MutationObserver(()=>{n=10;aplica()}).observe(L,{childList:true});aplica()})();
+</script>
 </body>
 </html>
